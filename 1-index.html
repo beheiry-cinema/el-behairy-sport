@@ -589,7 +589,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
 
   /* ---------- الماتش: ملعب ثلاثي الأبعاد ---------- */
   var M3 = { ok: false, playing: true, sc: [0, 0], t: 0, cam: 'broadcast', raf: 0,
-             sprint: 0, last: 0, msg: '' };
+             sprint: 0, last: 0, msg: '',
+             st: { shots: 0, onTarget: 0, saves: 0, third: 0, poss: [0, 0], inThird: false, shotBy: [0, 0] } };
   var T3 = null, R3 = null, S3 = null, CAM = null, BALL = null, PL = [], GEOM = {};
   var CAMN = { broadcast: 'بث', tele: 'خلف المرمى', dynamic: 'متتبعة', zoom: 'قريبة' };
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
@@ -825,7 +826,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     return best;
   }
 
-  function kickOff(i, vx, vz) {
+  function kickOff(i, vx, vz, shot) {
+    if (shot) { M3.st.shots++; M3.st.shotBy[PL[i].team]++; }
     M3.bv.x = vx; M3.bv.z = vz;
     M3.log = M3.log || [];
     M3.log.push({ v: Math.round(Math.sqrt(vx * vx + vz * vz)), by: PL[i].team, t: +M3.t.toFixed(1) });
@@ -873,7 +875,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var gx = 35, gz = (Math.random() - 0.5) * 5.4;
       var sx = gx - BALL.position.x, sz = gz - BALL.position.z;
       var SL = Math.max(1, Math.sqrt(sx * sx + sz * sz));
-      kickOff(ci, sx / SL * 42, sz / SL * 42);
+      kickOff(ci, sx / SL * 42, sz / SL * 42, true);
       me.kick = 0.36;
       toast('تسديد!');
       return;
@@ -923,7 +925,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
         var sgz = (Math.random() - 0.5) * 5.6;
         var sgx = goalX - bp.x, sgz2 = sgz - bp.z;
         var sgl = Math.max(1, Math.sqrt(sgx * sgx + sgz2 * sgz2));
-        kickOff(ci, sgx / sgl * 40, sgz2 / sgl * 40);
+        kickOff(ci, sgx / sgl * 40, sgz2 / sgl * 40, true);
         c.kick = 0.36;
       } else if (Math.random() < 0.9 * dt) {
         var opp = nearestIdx(1 - c.team, bp.x, bp.z, -1);
@@ -958,6 +960,18 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       toast('جول! ' + M3.sc[0] + ' - ' + M3.sc[1]);
       paintScore();
     }
+
+    /* إحصاء الماتش */
+    if (ci >= 0) {
+      M3.st.poss[PL[ci].team] += dt;
+      if ((ci === 0 || ci === 11) && Math.abs(BALL.position.x) > 28 && Math.abs(M3.bv.x) < 6) {
+        if (!M3.st.savedT || M3.t - M3.st.savedT > 2) { M3.st.saves++; M3.st.savedT = M3.t; }
+      }
+    }
+    var inThirdNow = Math.abs(bp.x) > 23.3;
+    if (inThirdNow && !M3.st.inThird) M3.st.third++;
+    M3.st.inThird = inThirdNow;
+    if (Math.abs(bp.x) > 34.2 && Math.abs(bp.z) < 4.2) M3.st.onTarget++;
 
     var speed = M3.sprint > 0 ? 13.5 : 9.2;
     if (M3.sprint > 0) M3.sprint -= dt;
@@ -1062,7 +1076,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     return { ok: M3.ok, players: PL.length, ball: BALL ? [+BALL.position.x.toFixed(2), +BALL.position.z.toFixed(2)] : null,
              bv: [+M3.bv.x.toFixed(1), +M3.bv.z.toFixed(1)], sc: M3.sc.slice(), sprint: +M3.sprint.toFixed(2),
              cam: M3.cam, carrier: carrierIdx(), ct: carrierIdx() >= 0 ? PL[carrierIdx()].team : -1,
-             t: +M3.t.toFixed(1), kicks: M3.log || [], last: M3.msg || '' };
+             t: +M3.t.toFixed(1), kicks: M3.log || [], last: M3.msg || '',
+             st: M3.st };
   };
 
   function paintScore() {
