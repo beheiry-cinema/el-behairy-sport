@@ -591,7 +591,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
   var M3 = { ok: false, playing: true, sc: [0, 0], t: 0, cam: 'broadcast', raf: 0,
              sprint: 0, last: 0, msg: '' };
   var T3 = null, R3 = null, S3 = null, CAM = null, BALL = null, PL = [], GEOM = {};
-  var CAMN = { broadcast: 'بث', tele: 'خلف المرمى', dynamic: 'متتبعة' };
+  var CAMN = { broadcast: 'بث', tele: 'خلف المرمى', dynamic: 'متتبعة', zoom: 'قريبة' };
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
 
   function loadThree(cb) {
@@ -629,13 +629,28 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
 
   function mkPlayer(team, x, z) {
     var g = new T3.Group();
-    var body = new T3.Mesh(GEOM.body, team ? GEOM.away : GEOM.home);
-    body.position.y = 0.85; g.add(body);
-    var head = new T3.Mesh(GEOM.head, GEOM.skin);
-    head.position.y = 1.78; g.add(head);
+    var shirt = team ? GEOM.away : GEOM.home;
+    var shorts = team ? GEOM.awayShorts : GEOM.homeShorts;
+    var torso = new T3.Mesh(GEOM.torso, shirt); torso.position.y = 1.3; g.add(torso);
+    var trim = new T3.Mesh(GEOM.trim, team ? GEOM.trimAway : GEOM.trimHome);
+    trim.position.y = 1.52; g.add(trim);
+    var sh = new T3.Mesh(GEOM.shadow, GEOM.shadowMat);
+    sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
+    var hip = new T3.Mesh(GEOM.hip, shorts); hip.position.y = 0.74; g.add(hip);
+    var head = new T3.Mesh(GEOM.head, GEOM.skin); head.position.y = 1.99; g.add(head);
+    function limb(geo, mat, px, py, dy) {
+      var piv = new T3.Group(); piv.position.set(px, py, 0);
+      var mm = new T3.Mesh(geo, mat); mm.position.y = dy; piv.add(mm); g.add(piv);
+      return piv;
+    }
+    var armL = limb(GEOM.arm, GEOM.skin, 0.52, 1.68, -0.33);
+    var armR = limb(GEOM.arm, GEOM.skin, -0.52, 1.68, -0.33);
+    var legL = limb(GEOM.leg, GEOM.skin, 0.22, 0.76, -0.42);
+    var legR = limb(GEOM.leg, GEOM.skin, -0.22, 0.76, -0.42);
     g.position.set(x, 0, z);
     S3.add(g);
-    return { m: g, hx: x, hz: z, vx: 0, vz: 0, team: team };
+    return { m: g, hx: x, hz: z, team: team, ph: Math.random() * 6.283, sp: 0,
+             kick: 0, px: x, pz: z, armL: armL, armR: armR, legL: legL, legR: legR };
   }
 
   function buildMatch() {
@@ -645,11 +660,21 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     S3 = new T3.Scene();
     S3.background = new T3.Color(0x07200f);
     CAM = new T3.PerspectiveCamera(58, 16 / 9, 0.5, 400);
-    GEOM.body = new T3.CylinderGeometry(0.42, 0.42, 1.35, 7);
-    GEOM.head = new T3.SphereGeometry(0.34, 10, 8);
+    GEOM.torso = new T3.BoxGeometry(0.86, 1.0, 0.46);
+    GEOM.hip = new T3.BoxGeometry(0.7, 0.36, 0.44);
+    GEOM.arm = new T3.CylinderGeometry(0.1, 0.085, 0.66, 5);
+    GEOM.leg = new T3.CylinderGeometry(0.15, 0.11, 0.86, 6);
+    GEOM.head = new T3.SphereGeometry(0.26, 8, 6);
     GEOM.home = new T3.MeshLambertMaterial({ color: 0x1f9c58 });
     GEOM.away = new T3.MeshLambertMaterial({ color: 0xe8c877 });
+    GEOM.homeShorts = new T3.MeshLambertMaterial({ color: 0x0c3f22 });
+    GEOM.awayShorts = new T3.MeshLambertMaterial({ color: 0x8a6a1f });
     GEOM.skin = new T3.MeshLambertMaterial({ color: 0xc98d5a });
+    GEOM.trimHome = new T3.MeshLambertMaterial({ color: 0xe8c877 });
+    GEOM.trimAway = new T3.MeshLambertMaterial({ color: 0x0c3f22 });
+    GEOM.trim = new T3.BoxGeometry(0.9, 0.15, 0.5);
+    GEOM.shadow = new T3.CircleGeometry(0.62, 14);
+    GEOM.shadowMat = new T3.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22 });
 
     var pitch = new T3.Mesh(new T3.PlaneGeometry(70, 46), new T3.MeshLambertMaterial({ map: pitchTexture() }));
     pitch.rotation.x = -Math.PI / 2; S3.add(pitch);
@@ -675,8 +700,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       bar.position.set(sg * 35, 3.2, 0); S3.add(bar);
     });
 
-    BALL = new T3.Mesh(new T3.SphereGeometry(0.36, 12, 10), new T3.MeshLambertMaterial({ color: 0xffffff }));
-    BALL.position.set(0, 0.36, 0); S3.add(BALL);
+    BALL = new T3.Mesh(new T3.SphereGeometry(0.46, 12, 10), new T3.MeshLambertMaterial({ color: 0xffffff }));
+    BALL.position.set(0, 0.46, 0); S3.add(BALL);
     M3.bv = { x: 0, z: 0 };
 
     var form = [[-31, 0], [-20, -14], [-20, -5], [-20, 5], [-20, 14],
@@ -689,6 +714,9 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     var sun = new T3.DirectionalLight(0xffffff, 0.75);
     sun.position.set(24, 46, 18); S3.add(sun);
 
+    M3.cam = (STATE.tg && STATE.tg.cam) ? STATE.tg.cam : 'broadcast';
+    hudBuild();
+    var cb = document.getElementById('mCam'); if (cb) cb.textContent = 'الكاميرا: ' + (CAMN[M3.cam] || CAMN.broadcast);
     M3.ok = true; M3.last = 0;
     resizeMatch();
     if (!M3.raf) M3.raf = requestAnimationFrame(tick3);
@@ -761,8 +789,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     var ci = carrierIdx();
     var mine = nearestIdx(0, BALL.position.x, BALL.position.z, -1);
     if (kind === 'cam') {
-      var order = ['broadcast', 'tele', 'dynamic'];
-      M3.cam = order[(order.indexOf(M3.cam) + 1) % 3];
+      var order = ['broadcast', 'tele', 'dynamic', 'zoom'];
+      M3.cam = order[(order.indexOf(M3.cam) + 1) % order.length];
       document.getElementById('mCam').textContent = 'الكاميرا: ' + CAMN[M3.cam];
       toast('كاميرا: ' + CAMN[M3.cam]);
       return;
@@ -783,6 +811,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var dx = tp.x - BALL.position.x, dz = tp.z - BALL.position.z;
       var L = Math.max(1, Math.sqrt(dx * dx + dz * dz));
       M3.bv.x = dx / L * 26; M3.bv.z = dz / L * 26;
+      me.kick = 0.3;
       toast('باص');
       return;
     }
@@ -792,6 +821,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var sx = gx - BALL.position.x, sz = gz - BALL.position.z;
       var SL = Math.max(1, Math.sqrt(sx * sx + sz * sz));
       M3.bv.x = sx / SL * 42; M3.bv.z = sz / SL * 42;
+      me.kick = 0.36;
       toast('تسديد!');
       return;
     }
@@ -848,11 +878,11 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       if (Math.abs(bp.z) > 22) { bp.z = Math.sign(bp.z) * 22; bv.z *= -0.62; }
       if (Math.abs(bp.x) > 34) { bp.x = Math.sign(bp.x) * 34; bv.x *= -0.62; }
     }
-    bp.y = 0.36;
+    bp.y = 0.46;
 
     if (Math.abs(bp.x) > 34.4 && Math.abs(bp.z) < 4.2) {
       if (bp.x > 0) M3.sc[0]++; else M3.sc[1]++;
-      bp.set(0, 0.36, 0); bv.x = 0; bv.z = 0;
+      bp.set(0, 0.46, 0); bv.x = 0; bv.z = 0;
       for (var q = 0; q < PL.length; q++) { PL[q].m.position.set(PL[q].hx, 0, PL[q].hz); }
       toast('جول! ' + M3.sc[0] + ' - ' + M3.sc[1]);
       paintScore();
@@ -883,6 +913,24 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
         p.m.position.z += dz2 / dl * Math.min(sp, dl);
         p.m.rotation.y = Math.atan2(dx2, dz2);
       }
+      var mvx = p.m.position.x - p.px, mvz = p.m.position.z - p.pz;
+      p.px = p.m.position.x; p.pz = p.m.position.z;
+      var inst = Math.sqrt(mvx * mvx + mvz * mvz) / Math.max(dt, 0.0001);
+      p.sp = p.sp * 0.7 + inst * 0.3;
+      p.ph += p.sp * dt * 1.9;
+      var amp = Math.min(1, p.sp / 7.5) * 0.95;
+      p.legL.rotation.x = Math.sin(p.ph) * amp;
+      p.legR.rotation.x = -Math.sin(p.ph) * amp;
+      p.armL.rotation.x = -Math.sin(p.ph) * amp * 0.75;
+      p.armR.rotation.x = Math.sin(p.ph) * amp * 0.75;
+      if (p.kick > 0) {
+        p.kick -= dt;
+        var k = Math.max(0, p.kick) / 0.36;
+        p.legR.rotation.x = -1.25 * k;
+        p.legL.rotation.x = 0.35 * k;
+        p.armL.rotation.x = 0.9 * k;
+        p.armR.rotation.x = -0.6 * k;
+      }
     }
 
     for (var a = 0; a < PL.length; a++) {
@@ -905,14 +953,20 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       setClock(mm + ':' + (ss < 10 ? '0' : '') + ss);
     }
 
-    if (M3.cam === 'broadcast') { CAM.position.set(0, 25, 30); CAM.lookAt(0, 0, 3); }
-    else if (M3.cam === 'tele') { CAM.position.set(-40, 11, 0); CAM.lookAt(0, 1, 0); }
-    else {
-      CAM.position.set(bp.x * 0.5, 24, 34);
-      CAM.lookAt(bp.x, 0.5, bp.z);
-    }
+    if (M3.cam === 'tele') { CAM.position.set(-38, 9, 0); CAM.lookAt(0, 1, 0); }
+    else if (M3.cam === 'zoom') { CAM.position.set(0, 13, 17); CAM.lookAt(0, 0, 4); }
+    else if (M3.cam === 'dynamic') {
+      CAM.position.set(bp.x * 0.4, 16, 21);
+      CAM.lookAt(bp.x, 0.8, bp.z);
+    } else { CAM.position.set(0, 17, 21); CAM.lookAt(0, 0, 4); }
     R3.render(S3, CAM);
   }
+
+  window.__m3 = function () {
+    return { ok: M3.ok, players: PL.length, ball: BALL ? [+BALL.position.x.toFixed(2), +BALL.position.z.toFixed(2)] : null,
+             bv: [+M3.bv.x.toFixed(1), +M3.bv.z.toFixed(1)], sc: M3.sc.slice(), sprint: +M3.sprint.toFixed(2),
+             cam: M3.cam, carrier: carrierIdx(), t: +M3.t.toFixed(1), legs: PL.length ? +PL[0].legL.rotation.x.toFixed(2) : 0 };
+  };
 
   function paintScore() {
     var el = document.getElementById('mScore');
@@ -952,7 +1006,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
         tick();
         if (t.act) { doAct(t); return; }
         if (t.go) { show(t.go); return; }
-        if (t.tg) { STATE.tg[t.tg] = t.v; paintTg(); toast((t.n || '') + (t.v === '1' ? ': تشغيل' : ': إيقاف')); return; }
+        if (t.tg) { STATE.tg[t.tg] = t.v; if (t.tg === 'cam' && M3.ok) { M3.cam = t.v; var cbb = document.getElementById('mCam'); if (cbb) cbb.textContent = 'الكاميرا: ' + (CAMN[t.v] || CAMN.broadcast); } paintTg(); toast((t.n || '') + (t.v === '1' ? ': تشغيل' : ': إيقاف')); return; }
         if (t.fm) { STATE.fm = t.fm; paintFm(); toast('الخطة: ' + t.fm); return; }
         if (t.fmn) { cycleFm(-1); return; }
         if (t.fmp) { cycleFm(1); return; }
