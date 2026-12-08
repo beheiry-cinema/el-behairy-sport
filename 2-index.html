@@ -197,7 +197,7 @@ body.debug .hit { background: rgba(255,0,0,0.28); border: 1px dashed #fff; }
    go: شاشة تانية.  n + d: لوحة معلومات.  tt: رسالة سريعة.
    tg: مفتاح تشغيل/إيقاف.  sl: سلايدر.  fm: خطة.
    ============================================================================ */
-var TARGETS = {"splash":[{"l":29.762,"t":79.365,"w":40.476,"h":17.196,"go":"home","n":"CONTINUE"}],"home":[{"l":7.068,"t":14.815,"w":42.411,"h":29.497,"go":"career","n":"المسيرة"},{"l":50.67,"t":14.815,"w":20.685,"h":29.497,"n":"السيناريو","d":"السيناريو هيتبنى في الخطوة 6"},{"l":72.47,"t":14.815,"w":21.577,"h":29.497,"go":"tournaments","n":"البطولات"},{"l":7.068,"t":46.296,"w":42.411,"h":29.101,"go":"match","n":"مباراة سريعة"},{"l":50.67,"t":46.296,"w":20.685,"h":29.101,"go":"squad","n":"تشكيلة الفريق"},{"l":72.47,"t":46.296,"w":21.577,"h":29.101,"go":"transfers","n":"الانتقالات"},{"l":7.068,"t":77.381,"w":42.411,"h":18.122,"n":"التحديات","d":"التحديات جاية بعد كده"},{"l":50.67,"t":77.381,"w":20.685,"h":18.122,"n":"فريقي","d":"صفحة فريقي جاية بعد كده"},{"l":72.47,"t":77.381,"w":21.577,"h":18.122,"n":"النادي","d":"النادي جاي بعد كده"},{"l":89.583,"t":1.323,"w":4.613,"h":6.878,"go":"settings","n":"الإعدادات"}],"squad":[{"l":0.446,"t":0.794,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.327,"t":1.587,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.899,"t":1.587,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.357,"t":22.222,"w":3.274,"h":5.82,"fmn":1,"n":"الخطة السابقة"},{"l":92.857,"t":22.222,"w":3.274,"h":5.82,"fmp":1,"n":"الخطة التالية"},{"l":81.845,"t":31.746,"w":7.292,"h":12.169,"fm":"4-3-3","n":"4-3-3"},{"l":89.732,"t":31.746,"w":7.292,"h":12.169,"fm":"4-4-2","n":"4-4-2"},{"l":81.845,"t":46.296,"w":7.292,"h":12.169,"fm":"4-2-3-1","n":"4-2-3-1"},{"l":89.732,"t":46.296,"w":7.292,"h":12.169,"fm":"3-5-2","n":"3-5-2"},{"l":81.845,"t":60.582,"w":7.292,"h":11.905,"fm":"5-3-2","n":"5-3-2"},{"l":89.732,"t":60.582,"w":7.292,"h":11.905,"fm":"3-4-3","n":"3-4-3"},{"l":79.018,"t":73.81,"w":9.375,"h":8.466,"tt":"اختيار تلقائي: أحسن 11 لاعب في مركزهم","n":"AUTO PICK"},{"l":88.69,"t":73.81,"w":8.929,"h":8.466,"tt":"التكتيكات هتتفتح مع المباريات (الخطوة 6)","n":"TACTICS"},{"l":31.101,"t":18.915,"w":7.143,"h":21.164,"n":"VINI JR.","d":"90 LW • برازيلي"},{"l":44.643,"t":15.873,"w":7.738,"h":21.429,"n":"MBAPPÉ","d":"92 ST • فرنسي"},{"l":60.417,"t":18.915,"w":7.143,"h":21.164,"n":"RODRYGO","d":"87 RW • برازيلي"},{"l":34.375,"t":38.624,"w":7.44,"h":19.841,"n":"BELLINGHAM","d":"90 CM • إنجليزي"},{"l":45.536,"t":40.476,"w":7.44,"h":19.577,"n":"TCHOUAMÉNI","d":"85 CDM • فرنسي"},{"l":56.994,"t":38.624,"w":7.44,"h":19.841,"n":"VALVERDE","d":"88 CM • أوروجواي"},{"l":23.512,"t":55.291,"w":7.44,"h":19.18,"n":"MENDY","d":"83 LB • فرنسي"},{"l":35.417,"t":55.291,"w":7.44,"h":19.18,"n":"RÜDIGER","d":"87 CB • ألماني"},{"l":56.994,"t":55.291,"w":7.143,"h":19.18,"n":"MILITÃO","d":"86 CB • برازيلي"},{"l":65.923,"t":55.291,"w":7.44,"h":19.18,"n":"CARVAJAL","d":"85 RB • إسباني"},{"l":45.387,"t":66.402,"w":7.44,"h":19.312,"n":"COURTOIS","d":"90 GK • بلجيكي"},{"l":26.935,"t":85.714,"w":5.506,"h":13.228,"n":"MODRIĆ","d":"87 CM • كرواتي"},{"l":34.821,"t":85.714,"w":5.506,"h":13.228,"n":"CAMAVINGA","d":"85 CM • فرنسي"},{"l":42.708,"t":85.714,"w":5.506,"h":13.228,"n":"GÜLER","d":"81 CAM • تركي"},{"l":50.595,"t":85.714,"w":5.506,"h":13.228,"n":"ENDRICK","d":"80 ST • برازيلي"},{"l":58.482,"t":85.714,"w":5.506,"h":13.228,"n":"ALABA","d":"84 CB • نمساوي"},{"l":66.22,"t":85.714,"w":5.506,"h":13.228,"n":"LUNIN","d":"82 GK • أوكراني"}],"transfers":[{"l":0.595,"t":1.058,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.179,"t":2.381,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.601,"t":2.381,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.06,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء عملات: 1,200 عملة","n":"زود عملات"},{"l":92.708,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء جواهر: 50 جوهرة","n":"زود جواهر"},{"l":34.673,"t":27.116,"w":12.649,"h":25.926,"n":"HAALAND","d":"91 ST • 2,850"},{"l":34.673,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى هالاند بـ 2,850","n":"شراء HAALAND"},{"l":49.107,"t":27.116,"w":12.649,"h":25.926,"n":"DE BRUYNE","d":"90 CM • 2,400"},{"l":49.107,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى دي بروين بـ 2,400","n":"شراء DE BRUYNE"},{"l":63.616,"t":27.116,"w":12.649,"h":25.926,"n":"SALAH","d":"89 RW • 2,100"},{"l":63.616,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى صلاح بـ 2,100","n":"شراء SALAH"},{"l":34.673,"t":62.169,"w":12.649,"h":26.455,"n":"VAN DIJK","d":"89 CB • 2,050"},{"l":34.673,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى فان دايك بـ 2,050","n":"شراء VAN DIJK"},{"l":49.107,"t":62.169,"w":12.649,"h":26.455,"n":"MUSIALA","d":"86 CAM • 1,500"},{"l":49.107,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى موسيالا بـ 1,500","n":"شراء MUSIALA"},{"l":63.616,"t":62.169,"w":12.649,"h":26.455,"n":"SAKA","d":"86 RW • 1,450"},{"l":63.616,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى ساكا بـ 1,450","n":"شراء SAKA"},{"l":76.637,"t":46.032,"w":20.238,"h":7.672,"tt":"كشاف عادي: لاعب حتى 84","n":"COMMON SCOUT"},{"l":76.637,"t":55.026,"w":20.238,"h":7.672,"tt":"كشاف نادر: لاعب حتى 88","n":"RARE SCOUT"},{"l":76.637,"t":63.889,"w":20.238,"h":7.672,"tt":"كشاف أسطوري: لاعب 89+","n":"LEGENDARY SCOUT"},{"l":75.893,"t":77.116,"w":21.726,"h":9.788,"tt":"بيع اللاعبين هيتبني في الخطوة 5","n":"SELL PLAYERS"},{"l":75.893,"t":87.037,"w":21.726,"h":9.788,"go":"market","n":"SEARCH PLAYERS"}],"settings":[{"l":90.923,"t":13.757,"w":3.571,"h":5.291,"go":"home","n":"إغلاق"},{"l":41.071,"t":32.275,"w":16.815,"h":4.497,"sl":"master"},{"l":41.071,"t":39.683,"w":16.815,"h":3.968,"sl":"comm"},{"l":41.071,"t":46.296,"w":16.815,"h":3.968,"sl":"sfx"},{"l":41.071,"t":52.91,"w":16.815,"h":3.968,"sl":"crowd"},{"l":49.554,"t":60.185,"w":5.357,"h":4.497,"tg":"lowAudio","v":"1","n":"LOW AUDIO MODE"},{"l":54.911,"t":60.185,"w":2.976,"h":4.497,"tg":"lowAudio","v":"0","n":"LOW AUDIO MODE"},{"l":27.381,"t":76.984,"w":10.268,"h":5.556,"tg":"lang","v":"ar","n":"عربي"},{"l":37.649,"t":76.984,"w":10.119,"h":5.556,"tg":"lang","v":"en","n":"إنجليزي"},{"l":47.768,"t":76.984,"w":9.821,"h":5.556,"tg":"lang","v":"es","n":"إسباني"},{"l":62.202,"t":32.54,"w":15.327,"h":5.556,"tg":"view","v":"broadcast","n":"BROADCAST"},{"l":77.53,"t":32.54,"w":14.881,"h":5.556,"tg":"view","v":"tele","n":"TELE"},{"l":62.202,"t":41.402,"w":15.327,"h":5.291,"tg":"cam","v":"dynamic","n":"DYNAMIC"},{"l":77.53,"t":41.402,"w":14.881,"h":5.291,"tg":"cam","v":"zoom","n":"STADIUM ZOOM"},{"l":84.226,"t":70.37,"w":4.018,"h":4.762,"tg":"joy","v":"1","n":"VIRTUAL JOYSTICK"},{"l":88.244,"t":70.37,"w":3.423,"h":4.762,"tg":"joy","v":"0","n":"VIRTUAL JOYSTICK"},{"l":84.226,"t":77.91,"w":4.018,"h":4.762,"tg":"auto","v":"1","n":"AUTO SWITCH"},{"l":88.244,"t":77.91,"w":3.423,"h":4.762,"tg":"auto","v":"0","n":"AUTO SWITCH"},{"l":63.393,"t":90.212,"w":11.607,"h":6.878,"tt":"الإعدادات اتحفظت","n":"SAVE"},{"l":75.744,"t":90.212,"w":11.161,"h":6.878,"tt":"الإعدادات رجعت للي كانت عليه","n":"RESET"},{"l":87.649,"t":90.212,"w":10.863,"h":6.878,"go":"home","n":"CLOSE"}],"career":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":6.648,"t":19.9,"w":17.145,"h":31.095,"act":"careerInfo","n":"بطاقة الموسم"},{"l":4.059,"t":70.896,"w":21.414,"h":7.96,"act":"careerAdvance","n":"تقدم الموسم"},{"l":3.849,"t":84.577,"w":29.391,"h":11.443,"act":"careerNext","n":"المباراة الجاية"},{"l":36.039,"t":84.577,"w":28.341,"h":11.443,"act":"careerStats","n":"إحصائيات الموسم"},{"l":67.53,"t":84.577,"w":28.341,"h":11.443,"go":"home","n":"رجوع للرئيسية"},{"l":28.551,"t":19.776,"w":42.687,"h":8.831,"act":"careerRow","ri":0,"n":"صف 1 في الجدول"},{"l":28.551,"t":29.851,"w":42.687,"h":8.831,"act":"careerRow","ri":1,"n":"صف 2 في الجدول"},{"l":28.551,"t":39.801,"w":42.687,"h":8.831,"act":"careerRow","ri":2,"n":"صف 3 في الجدول"},{"l":28.551,"t":49.876,"w":42.687,"h":8.831,"act":"careerRow","ri":3,"n":"صف 4 في الجدول"},{"l":28.551,"t":59.826,"w":42.687,"h":8.831,"act":"careerRow","ri":4,"n":"صف 5 في الجدول"},{"l":28.551,"t":69.652,"w":42.687,"h":8.831,"act":"careerRow","ri":5,"n":"صف 6 في الجدول"}],"tournaments":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":51.784,"t":12.438,"w":43.387,"h":23.134,"act":"tourPick","ti":0,"n":"الدوري المصري"},{"l":51.784,"t":37.313,"w":43.387,"h":23.632,"act":"tourPick","ti":1,"n":"كأس مصر"},{"l":51.784,"t":62.189,"w":43.387,"h":23.632,"act":"tourPick","ti":2,"n":"دوري أبطال أفريقيا"},{"l":9.797,"t":85.821,"w":39.188,"h":11.94,"act":"tourAdvance","n":"العب الجولة"},{"l":51.435,"t":85.821,"w":39.188,"h":11.94,"act":"tourReset","n":"بطولة جديدة"}],"market":[{"l":94.122,"t":0.498,"w":5.178,"h":8.706,"go":"home","n":"رجوع"},{"l":4.199,"t":85.821,"w":45.136,"h":11.443,"act":"mktSort","n":"ترتيب السوق"},{"l":51.085,"t":85.821,"w":44.787,"h":11.443,"go":"home","n":"رجوع للرئيسية"},{"l":4.199,"t":11.816,"w":14.346,"h":6.219,"act":"mktFilter","li":-1,"n":"فلتر 0"},{"l":19.804,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":0,"n":"فلتر 1"},{"l":35.549,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":1,"n":"فلتر 2"},{"l":51.085,"t":11.816,"w":14.696,"h":6.219,"act":"mktFilter","li":2,"n":"فلتر 3"},{"l":67.04,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":3,"n":"فلتر 4"},{"l":82.575,"t":11.816,"w":13.296,"h":6.219,"act":"mktFilter","li":4,"n":"فلتر 5"}]};
+var TARGETS = {"splash":[{"l":29.762,"t":79.365,"w":40.476,"h":17.196,"go":"home","n":"CONTINUE"}],"home":[{"l":7.068,"t":14.815,"w":42.411,"h":29.497,"go":"career","n":"المسيرة"},{"l":50.67,"t":14.815,"w":20.685,"h":29.497,"n":"السيناريو","d":"السيناريو هيتبنى في الخطوة 6"},{"l":72.47,"t":14.815,"w":21.577,"h":29.497,"go":"tournaments","n":"البطولات"},{"l":7.068,"t":46.296,"w":42.411,"h":29.101,"go":"match","n":"مباراة سريعة"},{"l":50.67,"t":46.296,"w":20.685,"h":29.101,"go":"squad","n":"تشكيلة الفريق"},{"l":72.47,"t":46.296,"w":21.577,"h":29.101,"go":"transfers","n":"الانتقالات"},{"l":7.068,"t":77.381,"w":42.411,"h":18.122,"n":"التحديات","d":"التحديات جاية بعد كده"},{"l":50.67,"t":77.381,"w":20.685,"h":18.122,"n":"فريقي","d":"صفحة فريقي جاية بعد كده"},{"l":72.47,"t":77.381,"w":21.577,"h":18.122,"n":"النادي","d":"النادي جاي بعد كده"},{"l":89.583,"t":1.323,"w":4.613,"h":6.878,"go":"settings","n":"الإعدادات"}],"squad":[{"l":0.446,"t":0.794,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.327,"t":1.587,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.899,"t":1.587,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.357,"t":22.222,"w":3.274,"h":5.82,"fmn":1,"n":"الخطة السابقة"},{"l":92.857,"t":22.222,"w":3.274,"h":5.82,"fmp":1,"n":"الخطة التالية"},{"l":81.845,"t":31.746,"w":7.292,"h":12.169,"fm":"4-3-3","n":"4-3-3"},{"l":89.732,"t":31.746,"w":7.292,"h":12.169,"fm":"4-4-2","n":"4-4-2"},{"l":81.845,"t":46.296,"w":7.292,"h":12.169,"fm":"4-2-3-1","n":"4-2-3-1"},{"l":89.732,"t":46.296,"w":7.292,"h":12.169,"fm":"3-5-2","n":"3-5-2"},{"l":81.845,"t":60.582,"w":7.292,"h":11.905,"fm":"5-3-2","n":"5-3-2"},{"l":89.732,"t":60.582,"w":7.292,"h":11.905,"fm":"3-4-3","n":"3-4-3"},{"l":79.018,"t":73.81,"w":9.375,"h":8.466,"tt":"اختيار تلقائي: أحسن 11 لاعب في مركزهم","n":"AUTO PICK"},{"l":88.69,"t":73.81,"w":8.929,"h":8.466,"tt":"التكتيكات هتتفتح مع المباريات (الخطوة 6)","n":"TACTICS"},{"l":31.101,"t":18.915,"w":7.143,"h":21.164,"n":"VINI JR.","d":"90 LW • برازيلي"},{"l":44.643,"t":15.873,"w":7.738,"h":21.429,"n":"MBAPPÉ","d":"92 ST • فرنسي"},{"l":60.417,"t":18.915,"w":7.143,"h":21.164,"n":"RODRYGO","d":"87 RW • برازيلي"},{"l":34.375,"t":38.624,"w":7.44,"h":19.841,"n":"BELLINGHAM","d":"90 CM • إنجليزي"},{"l":45.536,"t":40.476,"w":7.44,"h":19.577,"n":"TCHOUAMÉNI","d":"85 CDM • فرنسي"},{"l":56.994,"t":38.624,"w":7.44,"h":19.841,"n":"VALVERDE","d":"88 CM • أوروجواي"},{"l":23.512,"t":55.291,"w":7.44,"h":19.18,"n":"MENDY","d":"83 LB • فرنسي"},{"l":35.417,"t":55.291,"w":7.44,"h":19.18,"n":"RÜDIGER","d":"87 CB • ألماني"},{"l":56.994,"t":55.291,"w":7.143,"h":19.18,"n":"MILITÃO","d":"86 CB • برازيلي"},{"l":65.923,"t":55.291,"w":7.44,"h":19.18,"n":"CARVAJAL","d":"85 RB • إسباني"},{"l":45.387,"t":66.402,"w":7.44,"h":19.312,"n":"COURTOIS","d":"90 GK • بلجيكي"},{"l":26.935,"t":85.714,"w":5.506,"h":13.228,"n":"MODRIĆ","d":"87 CM • كرواتي"},{"l":34.821,"t":85.714,"w":5.506,"h":13.228,"n":"CAMAVINGA","d":"85 CM • فرنسي"},{"l":42.708,"t":85.714,"w":5.506,"h":13.228,"n":"GÜLER","d":"81 CAM • تركي"},{"l":50.595,"t":85.714,"w":5.506,"h":13.228,"n":"ENDRICK","d":"80 ST • برازيلي"},{"l":58.482,"t":85.714,"w":5.506,"h":13.228,"n":"ALABA","d":"84 CB • نمساوي"},{"l":66.22,"t":85.714,"w":5.506,"h":13.228,"n":"LUNIN","d":"82 GK • أوكراني"}],"transfers":[{"l":0.595,"t":1.058,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.179,"t":2.381,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.601,"t":2.381,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.06,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء عملات: 1,200 عملة","n":"زود عملات"},{"l":92.708,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء جواهر: 50 جوهرة","n":"زود جواهر"},{"l":34.673,"t":27.116,"w":12.649,"h":25.926,"n":"HAALAND","d":"91 ST • 2,850"},{"l":34.673,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى هالاند بـ 2,850","n":"شراء HAALAND"},{"l":49.107,"t":27.116,"w":12.649,"h":25.926,"n":"DE BRUYNE","d":"90 CM • 2,400"},{"l":49.107,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى دي بروين بـ 2,400","n":"شراء DE BRUYNE"},{"l":63.616,"t":27.116,"w":12.649,"h":25.926,"n":"SALAH","d":"89 RW • 2,100"},{"l":63.616,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى صلاح بـ 2,100","n":"شراء SALAH"},{"l":34.673,"t":62.169,"w":12.649,"h":26.455,"n":"VAN DIJK","d":"89 CB • 2,050"},{"l":34.673,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى فان دايك بـ 2,050","n":"شراء VAN DIJK"},{"l":49.107,"t":62.169,"w":12.649,"h":26.455,"n":"MUSIALA","d":"86 CAM • 1,500"},{"l":49.107,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى موسيالا بـ 1,500","n":"شراء MUSIALA"},{"l":63.616,"t":62.169,"w":12.649,"h":26.455,"n":"SAKA","d":"86 RW • 1,450"},{"l":63.616,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى ساكا بـ 1,450","n":"شراء SAKA"},{"l":76.637,"t":46.032,"w":20.238,"h":7.672,"tt":"كشاف عادي: لاعب حتى 84","n":"COMMON SCOUT"},{"l":76.637,"t":55.026,"w":20.238,"h":7.672,"tt":"كشاف نادر: لاعب حتى 88","n":"RARE SCOUT"},{"l":76.637,"t":63.889,"w":20.238,"h":7.672,"tt":"كشاف أسطوري: لاعب 89+","n":"LEGENDARY SCOUT"},{"l":75.893,"t":77.116,"w":21.726,"h":9.788,"tt":"بيع اللاعبين هيتبني في الخطوة 5","n":"SELL PLAYERS"},{"l":75.893,"t":87.037,"w":21.726,"h":9.788,"go":"market","n":"SEARCH PLAYERS"}],"settings":[{"l":90.923,"t":13.757,"w":3.571,"h":5.291,"go":"home","n":"إغلاق"},{"l":41.071,"t":32.275,"w":16.815,"h":4.497,"sl":"master"},{"l":41.071,"t":39.683,"w":16.815,"h":3.968,"sl":"comm"},{"l":41.071,"t":46.296,"w":16.815,"h":3.968,"sl":"sfx"},{"l":41.071,"t":52.91,"w":16.815,"h":3.968,"sl":"crowd"},{"l":49.554,"t":60.185,"w":5.357,"h":4.497,"tg":"lowAudio","v":"1","n":"LOW AUDIO MODE"},{"l":54.911,"t":60.185,"w":2.976,"h":4.497,"tg":"lowAudio","v":"0","n":"LOW AUDIO MODE"},{"l":27.381,"t":76.984,"w":10.268,"h":5.556,"tg":"lang","v":"ar","n":"عربي"},{"l":37.649,"t":76.984,"w":10.119,"h":5.556,"tg":"lang","v":"en","n":"إنجليزي"},{"l":47.768,"t":76.984,"w":9.821,"h":5.556,"tg":"lang","v":"es","n":"إسباني"},{"l":62.202,"t":32.54,"w":15.327,"h":5.556,"tg":"cam","v":"broadcast","n":"BROADCAST"},{"l":77.53,"t":32.54,"w":14.881,"h":5.556,"tg":"cam","v":"tele","n":"TELE"},{"l":62.202,"t":41.402,"w":15.327,"h":5.291,"tg":"cam","v":"dynamic","n":"DYNAMIC"},{"l":77.53,"t":41.402,"w":14.881,"h":5.291,"tg":"cam","v":"zoom","n":"STADIUM ZOOM"},{"l":84.226,"t":70.37,"w":4.018,"h":4.762,"tg":"joy","v":"1","n":"VIRTUAL JOYSTICK"},{"l":88.244,"t":70.37,"w":3.423,"h":4.762,"tg":"joy","v":"0","n":"VIRTUAL JOYSTICK"},{"l":84.226,"t":77.91,"w":4.018,"h":4.762,"tg":"auto","v":"1","n":"AUTO SWITCH"},{"l":88.244,"t":77.91,"w":3.423,"h":4.762,"tg":"auto","v":"0","n":"AUTO SWITCH"},{"l":63.393,"t":90.212,"w":11.607,"h":6.878,"tt":"الإعدادات اتحفظت","n":"SAVE"},{"l":75.744,"t":90.212,"w":11.161,"h":6.878,"tt":"الإعدادات رجعت للي كانت عليه","n":"RESET"},{"l":87.649,"t":90.212,"w":10.863,"h":6.878,"go":"home","n":"CLOSE"}],"career":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":6.648,"t":19.9,"w":17.145,"h":31.095,"act":"careerInfo","n":"بطاقة الموسم"},{"l":4.059,"t":70.896,"w":21.414,"h":7.96,"act":"careerAdvance","n":"تقدم الموسم"},{"l":3.849,"t":84.577,"w":29.391,"h":11.443,"act":"careerNext","n":"المباراة الجاية"},{"l":36.039,"t":84.577,"w":28.341,"h":11.443,"act":"careerStats","n":"إحصائيات الموسم"},{"l":67.53,"t":84.577,"w":28.341,"h":11.443,"go":"home","n":"رجوع للرئيسية"},{"l":28.551,"t":19.776,"w":42.687,"h":8.831,"act":"careerRow","ri":0,"n":"صف 1 في الجدول"},{"l":28.551,"t":29.851,"w":42.687,"h":8.831,"act":"careerRow","ri":1,"n":"صف 2 في الجدول"},{"l":28.551,"t":39.801,"w":42.687,"h":8.831,"act":"careerRow","ri":2,"n":"صف 3 في الجدول"},{"l":28.551,"t":49.876,"w":42.687,"h":8.831,"act":"careerRow","ri":3,"n":"صف 4 في الجدول"},{"l":28.551,"t":59.826,"w":42.687,"h":8.831,"act":"careerRow","ri":4,"n":"صف 5 في الجدول"},{"l":28.551,"t":69.652,"w":42.687,"h":8.831,"act":"careerRow","ri":5,"n":"صف 6 في الجدول"}],"tournaments":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":51.784,"t":12.438,"w":43.387,"h":23.134,"act":"tourPick","ti":0,"n":"الدوري المصري"},{"l":51.784,"t":37.313,"w":43.387,"h":23.632,"act":"tourPick","ti":1,"n":"كأس مصر"},{"l":51.784,"t":62.189,"w":43.387,"h":23.632,"act":"tourPick","ti":2,"n":"دوري أبطال أفريقيا"},{"l":9.797,"t":85.821,"w":39.188,"h":11.94,"act":"tourAdvance","n":"العب الجولة"},{"l":51.435,"t":85.821,"w":39.188,"h":11.94,"act":"tourReset","n":"بطولة جديدة"}],"market":[{"l":94.122,"t":0.498,"w":5.178,"h":8.706,"go":"home","n":"رجوع"},{"l":4.199,"t":85.821,"w":45.136,"h":11.443,"act":"mktSort","n":"ترتيب السوق"},{"l":51.085,"t":85.821,"w":44.787,"h":11.443,"go":"home","n":"رجوع للرئيسية"},{"l":4.199,"t":11.816,"w":14.346,"h":6.219,"act":"mktFilter","li":-1,"n":"فلتر 0"},{"l":19.804,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":0,"n":"فلتر 1"},{"l":35.549,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":1,"n":"فلتر 2"},{"l":51.085,"t":11.816,"w":14.696,"h":6.219,"act":"mktFilter","li":2,"n":"فلتر 3"},{"l":67.04,"t":11.816,"w":14.486,"h":6.219,"act":"mktFilter","li":3,"n":"فلتر 4"},{"l":82.575,"t":11.816,"w":13.296,"h":6.219,"act":"mktFilter","li":4,"n":"فلتر 5"}]};
 var SAFE = {"splash":{"l":20,"t":0,"r":80,"b":95},"home":{"l":7,"t":1.4,"r":94.2,"b":95.6},"squad":{"l":0.4,"t":1.5,"r":98,"b":99},"transfers":{"l":0.4,"t":2.2,"r":97.5,"b":97},"settings":{"l":2.4,"t":2.4,"r":98.2,"b":96.6},"career":{"l":1,"t":1,"r":99,"b":97},"tournaments":{"l":3,"t":1,"r":99,"b":97},"market":{"l":3,"t":1,"r":97,"b":97}};
 var STATE = {"tg":{"lowAudio":"1","joy":"1","auto":"1","lang":"ar","view":"broadcast","cam":"dynamic"},"fm":"4-3-3","sl":{"master":0.795,"comm":0.59,"sfx":0.66,"crowd":0.795}};
 var FILL = false;
@@ -589,7 +589,8 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
 
   /* ---------- الماتش: ملعب ثلاثي الأبعاد ---------- */
   var M3 = { ok: false, playing: true, sc: [0, 0], t: 0, cam: 'broadcast', raf: 0,
-             sprint: 0, last: 0, msg: '' };
+             sprint: 0, last: 0, msg: '',
+             st: { shots: 0, onTarget: 0, saves: 0, third: 0, poss: [0, 0], inThird: false, shotBy: [0, 0] } };
   var T3 = null, R3 = null, S3 = null, CAM = null, BALL = null, PL = [], GEOM = {};
   var CAMN = { broadcast: 'بث', tele: 'خلف المرمى', dynamic: 'متتبعة', zoom: 'قريبة' };
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
@@ -648,6 +649,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     var legL = limb(GEOM.leg, GEOM.skin, 0.22, 0.76, -0.42);
     var legR = limb(GEOM.leg, GEOM.skin, -0.22, 0.76, -0.42);
     g.position.set(x, 0, z);
+    g.scale.setScalar(1.12);
     S3.add(g);
     return { m: g, hx: x, hz: z, team: team, ph: Math.random() * 6.283, sp: 0,
              kick: 0, px: x, pz: z, armL: armL, armR: armR, legL: legL, legR: legR };
@@ -709,6 +711,46 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     PL = [];
     for (var i = 0; i < 11; i++) PL.push(mkPlayer(0, form[i][0], form[i][1]));
     for (var j = 0; j < 11; j++) PL.push(mkPlayer(1, -form[j][0], form[j][1]));
+
+    /* الجمهور: مدرجات وحشوة بسيطة (instanced) */
+    var standMat = new T3.MeshLambertMaterial({ color: 0x123a24 });
+    [[0, -39, 100, 14], [0, 39, 100, 14], [-51, 0, 14, 78], [51, 0, 14, 78]].forEach(function (b) {
+      var st = new T3.Mesh(new T3.BoxGeometry(b[2], 9, b[3]), standMat);
+      st.position.set(b[0], 5.5, b[1]); S3.add(st);
+    });
+    var cg = new T3.BoxGeometry(0.44, 0.62, 0.44);
+    var cols = [0x1f9c58, 0xe8c877, 0xf2f5f0, 0x2a5c8a, 0xb03030];
+    var spots = [];
+    for (var sd = 0; sd < 4; sd++) {
+      for (var rw = 0; rw < 5; rw++) {
+        for (var kk = 0; kk < 44; kk++) {
+          var tt = (kk / 43 - 0.5), px2, pz2;
+          if (sd < 2) { px2 = tt * 88; pz2 = (sd === 0 ? -27.5 - rw * 1.6 : 27.5 + rw * 1.6); }
+          else { px2 = (sd === 2 ? -39.5 - rw * 1.6 : 39.5 + rw * 1.6); pz2 = tt * 38; }
+          spots.push([px2, 1.6 + rw * 1.5, pz2, (kk + rw + sd) % cols.length]);
+        }
+      }
+    }
+    for (var ci2 = 0; ci2 < cols.length; ci2++) {
+      var list = spots.filter(function (q) { return q[3] === ci2; });
+      if (!list.length) continue;
+      var im = new T3.InstancedMesh(cg, new T3.MeshLambertMaterial({ color: cols[ci2] }), list.length);
+      var mm = new T3.Matrix4();
+      for (var j2 = 0; j2 < list.length; j2++) { mm.makeTranslation(list[j2][0], list[j2][1], list[j2][2]); im.setMatrixAt(j2, mm); }
+      im.instanceMatrix.needsUpdate = true; S3.add(im);
+    }
+
+    /* الكشافات */
+    var poleMat = new T3.MeshLambertMaterial({ color: 0x9aa6a0 });
+    var lampMat = new T3.MeshBasicMaterial({ color: 0xfff6cf });
+    [[-50, -40], [50, -40], [-50, 40], [50, 40]].forEach(function (pz) {
+      var pole = new T3.Mesh(new T3.BoxGeometry(0.9, 26, 0.9), poleMat);
+      pole.position.set(pz[0], 13, pz[1]); S3.add(pole);
+      var head = new T3.Mesh(new T3.BoxGeometry(6, 1.8, 0.7), lampMat);
+      head.position.set(pz[0], 26.5, pz[1]); head.rotation.y = (pz[0] < 0 ? 0.5 : -0.5); S3.add(head);
+      var glow = new T3.PointLight(0xfff2c4, 0.45, 90);
+      glow.position.set(pz[0], 25, pz[1]); S3.add(glow);
+    });
 
     S3.add(new T3.HemisphereLight(0xffffff, 0x2a4a33, 1.05));
     var sun = new T3.DirectionalLight(0xffffff, 0.75);
@@ -784,8 +826,12 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     return best;
   }
 
-  function kickOff(i, vx, vz) {
+  function kickOff(i, vx, vz, shot) {
+    if (shot) { M3.st.shots++; M3.st.shotBy[PL[i].team]++; }
     M3.bv.x = vx; M3.bv.z = vz;
+    M3.log = M3.log || [];
+    M3.log.push({ v: Math.round(Math.sqrt(vx * vx + vz * vz)), by: PL[i].team, t: +M3.t.toFixed(1) });
+    if (M3.log.length > 8) M3.log.shift();
     M3.noT = { i: i, until: M3.t + 0.6 };
     var dir = PL[i].team ? -1 : 1;
     BALL.position.x = PL[i].m.position.x + dir * 1.0;
@@ -829,7 +875,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var gx = 35, gz = (Math.random() - 0.5) * 5.4;
       var sx = gx - BALL.position.x, sz = gz - BALL.position.z;
       var SL = Math.max(1, Math.sqrt(sx * sx + sz * sz));
-      kickOff(ci, sx / SL * 42, sz / SL * 42);
+      kickOff(ci, sx / SL * 42, sz / SL * 42, true);
       me.kick = 0.36;
       toast('تسديد!');
       return;
@@ -839,7 +885,9 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var w = nearestIdx(0, BALL.position.x, BALL.position.z, -1);
       if (w >= 0) {
         var wp = PL[w].m.position;
-        kickOff(ci, (wp.x - BALL.position.x) * 1.6, (wp.z - BALL.position.z) * 1.6);
+        var tkx = wp.x - BALL.position.x, tkz = wp.z - BALL.position.z;
+        var tkl = Math.max(0.8, Math.sqrt(tkx * tkx + tkz * tkz));
+        kickOff(ci, tkx / tkl * 19, tkz / tkl * 19);
         PL[w].kick = 0.28;
         toast('قطع كورة!');
       }
@@ -866,7 +914,20 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       bp.x = c.m.position.x + dir * 0.9;
       bp.z = c.m.position.z;
       bv.x = 0; bv.z = 0;
-      if (Math.random() < 0.9 * dt) {
+      if ((ci === 0 || ci === 11) && Math.random() < 1.1 * dt) {
+        var clr = (ci === 0) ? 1 : -1;
+        kickOff(ci, clr * 30, (Math.random() - 0.5) * 18);
+        c.kick = 0.3;
+      }
+      var goalX = c.team ? -35 : 35;
+      var goalDist = Math.abs(goalX - bp.x);
+      if (goalDist < 20 && Math.random() < 0.55 * dt) {
+        var sgz = (bp.z > 0 ? -2.7 : 2.7) + (Math.random() - 0.5) * 0.8;
+        var sgx = goalX - bp.x, sgz2 = sgz - bp.z;
+        var sgl = Math.max(1, Math.sqrt(sgx * sgx + sgz2 * sgz2));
+        kickOff(ci, sgx / sgl * 40, sgz2 / sgl * 40, true);
+        c.kick = 0.36;
+      } else if (Math.random() < 0.9 * dt) {
         var opp = nearestIdx(1 - c.team, bp.x, bp.z, -1);
         if (opp >= 0) {
           var op = PL[opp].m.position;
@@ -887,17 +948,31 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       bp.x += bv.x * dt; bp.z += bv.z * dt;
       bv.x *= 0.988; bv.z *= 0.988;
       if (Math.abs(bp.z) > 22) { bp.z = Math.sign(bp.z) * 22; bv.z *= -0.62; }
-      if (Math.abs(bp.x) > 34) { bp.x = Math.sign(bp.x) * 34; bv.x *= -0.62; }
+      if (Math.abs(bp.x) > 34 && Math.abs(bp.z) > 4.2) { bp.x = Math.sign(bp.x) * 34; bv.x *= -0.62; }
     }
     bp.y = 0.46;
 
     if (Math.abs(bp.x) > 34.4 && Math.abs(bp.z) < 4.2) {
+      M3.st.onTarget++;
       if (bp.x > 0) M3.sc[0]++; else M3.sc[1]++;
       bp.set(0, 0.46, 0); bv.x = 0; bv.z = 0;
       for (var q = 0; q < PL.length; q++) { PL[q].m.position.set(PL[q].hx, 0, PL[q].hz); }
+      M3.msg = 'goal at ' + (+M3.t.toFixed(1)) + ' -> ' + M3.sc[0] + '-' + M3.sc[1];
       toast('جول! ' + M3.sc[0] + ' - ' + M3.sc[1]);
       paintScore();
     }
+
+    /* إحصاء الماتش */
+    if (ci >= 0) {
+      M3.st.poss[PL[ci].team] += dt;
+      if ((ci === 0 || ci === 11) && Math.abs(BALL.position.x) > 28) {
+        if (!M3.st.savedT || M3.t - M3.st.savedT > 2) { M3.st.saves++; M3.st.savedT = M3.t; }
+      }
+    }
+    var inThirdNow = Math.abs(bp.x) > 23.3;
+    if (inThirdNow && !M3.st.inThird) M3.st.third++;
+    M3.st.inThird = inThirdNow;
+    if (Math.abs(bp.x) > 34.2 && Math.abs(bp.z) < 4.2) M3.st.onTarget++;
 
     var speed = M3.sprint > 0 ? 13.5 : 9.2;
     if (M3.sprint > 0) M3.sprint -= dt;
@@ -905,12 +980,21 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
     for (var i = 0; i < PL.length; i++) {
       var p = PL[i];
       var tx = p.hx, tz = p.hz;
-      if (ci >= 0 && PL[ci].team === p.team && i !== ci) {
+      var isGK = (i === 0 || i === 11);
+      if (isGK) {
+        var gline = (i === 0) ? -33 : 33;
+        tx = gline;
+        tz = (Math.abs(bp.x - gline) > 14) ? Math.max(-3.2, Math.min(3.2, bp.z)) : p.m.position.z;
+      } else if (i === ci) {
+        var gdir = p.team ? -1 : 1;
+        tx = bp.x + gdir * 9;
+        tz = bp.z * 0.75;
+      } else if (ci >= 0 && PL[ci].team === p.team && i !== ci) {
         tx = p.hx * 0.45 + bp.x * 0.5;
         tz = p.hz * 0.55 + bp.z * 0.42;
       }
       var near = nearestIdx(p.team, bp.x, bp.z, -1);
-      if (near === i && (ci < 0 || PL[ci].team !== p.team)) { tx = bp.x; tz = bp.z; }
+      if (!isGK && near === i && (ci < 0 || PL[ci].team !== p.team)) { tx = bp.x; tz = bp.z; }
       if (ci >= 0 && PL[ci].team !== p.team) {
         var dd = Math.abs(PL[ci].m.position.x - p.m.position.x) + Math.abs(PL[ci].m.position.z - p.m.position.z);
         if (dd < 14 && near === i) { tx = bp.x; tz = bp.z; }
@@ -919,7 +1003,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       var dx2 = tx - p.m.position.x, dz2 = tz - p.m.position.z;
       var dl = Math.sqrt(dx2 * dx2 + dz2 * dz2);
       if (dl > 0.25) {
-        var sp = (i === near ? speed * 1.08 : speed * 0.82) * dt;
+        var sp = ((i === 0 || i === 11) ? speed * 0.5 : (i === near ? speed * 1.08 : speed * 0.82)) * dt;
         p.m.position.x += dx2 / dl * Math.min(sp, dl);
         p.m.position.z += dz2 / dl * Math.min(sp, dl);
         p.m.rotation.y = Math.atan2(dx2, dz2);
@@ -934,6 +1018,22 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       p.legR.rotation.x = -Math.sin(p.ph) * amp;
       p.armL.rotation.x = -Math.sin(p.ph) * amp * 0.75;
       p.armR.rotation.x = Math.sin(p.ph) * amp * 0.75;
+      if (isGK) {
+        var gx2 = (i === 0) ? -33 : 33;
+        var dToBall = Math.abs(bp.x - gx2);
+        var incoming = Math.abs(bv.x) > 12 && ((i === 0 && bv.x < 0) || (i === 11 && bv.x > 0));
+        if (incoming && dToBall < 12) {
+          p.dive = 0.45;
+          p.m.position.z += Math.max(-6 * dt, Math.min(6 * dt, bp.z - p.m.position.z));
+        }
+        if (p.dive > 0) {
+          p.dive -= dt;
+          p.m.rotation.z = (bp.z > p.m.position.z ? -1 : 1) * 1.05 * Math.min(1, p.dive / 0.3);
+          p.armL.rotation.x = -1.2; p.armR.rotation.x = -1.2;
+        } else {
+          p.m.rotation.z = 0;
+        }
+      }
       if (p.kick > 0) {
         p.kick -= dt;
         var k = Math.max(0, p.kick) / 0.36;
@@ -964,19 +1064,21 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
       setClock(mm + ':' + (ss < 10 ? '0' : '') + ss);
     }
 
-    if (M3.cam === 'tele') { CAM.position.set(-38, 9, 0); CAM.lookAt(0, 1, 0); }
-    else if (M3.cam === 'zoom') { CAM.position.set(0, 13, 17); CAM.lookAt(0, 0, 4); }
+    if (M3.cam === 'tele') { CAM.position.set(-34, 13, 0); CAM.lookAt(0, 1, 0); }
+    else if (M3.cam === 'zoom') { CAM.position.set(0, 10, 12); CAM.lookAt(0, 0, 3); }
     else if (M3.cam === 'dynamic') {
-      CAM.position.set(bp.x * 0.4, 16, 21);
-      CAM.lookAt(bp.x, 0.8, bp.z);
-    } else { CAM.position.set(0, 17, 21); CAM.lookAt(0, 0, 4); }
+      CAM.position.set(bp.x * 0.35, 12.5, 16.5);
+      CAM.lookAt(bp.x, 0.9, bp.z);
+    } else { CAM.position.set(0, 14, 17); CAM.lookAt(0, 0, 3); }
     R3.render(S3, CAM);
   }
 
   window.__m3 = function () {
     return { ok: M3.ok, players: PL.length, ball: BALL ? [+BALL.position.x.toFixed(2), +BALL.position.z.toFixed(2)] : null,
              bv: [+M3.bv.x.toFixed(1), +M3.bv.z.toFixed(1)], sc: M3.sc.slice(), sprint: +M3.sprint.toFixed(2),
-             cam: M3.cam, carrier: carrierIdx(), t: +M3.t.toFixed(1), legs: PL.length ? +PL[0].legL.rotation.x.toFixed(2) : 0 };
+             cam: M3.cam, carrier: carrierIdx(), ct: carrierIdx() >= 0 ? PL[carrierIdx()].team : -1,
+             t: +M3.t.toFixed(1), kicks: M3.log || [], last: M3.msg || '',
+             st: M3.st };
   };
 
   function paintScore() {
@@ -1017,7 +1119,7 @@ var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
         tick();
         if (t.act) { doAct(t); return; }
         if (t.go) { show(t.go); return; }
-        if (t.tg) { STATE.tg[t.tg] = t.v; if (t.tg === 'cam' && M3.ok) { M3.cam = t.v; var cbb = document.getElementById('mCam'); if (cbb) cbb.textContent = 'الكاميرا: ' + (CAMN[t.v] || CAMN.broadcast); } paintTg(); toast((t.n || '') + (t.v === '1' ? ': تشغيل' : ': إيقاف')); return; }
+        if (t.tg) { STATE.tg[t.tg] = t.v; if (t.tg === 'cam' && M3.ok) { M3.cam = t.v; var cbb = document.getElementById('mCam'); if (cbb) cbb.textContent = 'الكاميرا: ' + (CAMN[t.v] || CAMN.broadcast); } paintTg(); toast(t.tg === 'cam' ? ('كاميرا: ' + (CAMN[t.v] || '')) : ((t.n || '') + (t.v === '1' ? ': تشغيل' : ': إيقاف'))); return; }
         if (t.fm) { STATE.fm = t.fm; paintFm(); toast('الخطة: ' + t.fm); return; }
         if (t.fmn) { cycleFm(-1); return; }
         if (t.fmp) { cycleFm(1); return; }
