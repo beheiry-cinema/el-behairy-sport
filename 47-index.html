@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'>
+<meta name='theme-color' content='#04170f'>
+<title>البحيري سبورت</title>
+<link rel='icon' href='images/icon.webp'>
+
+<!--
+  ============================================================
+  البحيري سبورت — الخطوة 4
+  ------------------------------------------------------------
+  الشاشات هي تصميماتك نفسها: فوق كل زرار في الصورة مربّع شفاف
+  بيشتغل كزرار حقيقي. مفيش أي إعادة رسم بالـ CSS.
+  الشاشات: سبلاش، الرئيسية، تشكيلة الفريق، الانتقالات، الإعدادات.
+  اللعبة بالعرض (landscape)، والصورة بتكبر لتملا الشاشة من غير
+  ما تقطع أي زرار. لو الموبايل بالطول بتظهر رسالة لفّ.
+  الملف بيفتح لوحده في OnlineGDB (HTML/CSS/JS) من غير أي إعداد.
+  الصور متخزنة جوّه الملف نفسه (base64) عشان تشتغل من غير إنترنت.
+  ============================================================
+-->
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #04170f;
+  font-family: system-ui, Tahoma, 'Segoe UI', sans-serif; color: #f6e2a6;
+  -webkit-user-select: none; user-select: none; }
+#app { position: absolute; inset: 0; overflow: hidden; }
+
+/* الخلفية المموّهة: بتملا أي فراغ حوالين الصورة فمفيش أطر سودا */
+#bleed { position: absolute; inset: -12%; background-size: cover; background-position: center;
+  filter: blur(18px) brightness(0.8) saturate(1.08); transform: scale(1.2); }
+
+/* الإطار: نفس مقاس تصميمك 1344×756، وبيكبر لأقصى درجة من غير ما يقطع زرار */
+#frame { position: absolute; overflow: hidden; background: #04170f;
+  box-shadow: 0 14px 44px rgba(0,0,0,0.55); }
+
+.screen { position: absolute; inset: 0; display: none; }
+.screen.on { display: block; }
+.screen img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+
+/* الأزرار الشفافة اللي فوق أزرار الصورة */
+.hit { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer;
+  border-radius: 10px; touch-action: none; }
+.hit:active { background: rgba(255,255,255,0.14); }
+.hit.on { box-shadow: inset 0 0 0 2px rgba(246,226,166,0.85); }
+.hit.tg.on { border-radius: 999px; }
+body.debug .hit { background: rgba(255,0,0,0.28); border: 1px dashed #fff; }
+
+/* السلايدر */
+.sl { cursor: pointer; }
+.sl .fill { position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  height: 34%; border-radius: 999px; background: linear-gradient(90deg, #b98c33, #f6e2a6); opacity: .92; }
+.sl .knob { position: absolute; top: 50%; width: calc(var(--fw) * 0.0115); aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c9, #c79b3c); box-shadow: 0 1px 4px rgba(0,0,0,.55); }
+
+/* رسالة لفّ الموبايل — والخلفية المموّهة بتفضل وراها */
+#rotate { position: absolute; inset: 0; display: none; place-items: center; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(14,74,49,.55), rgba(4,23,15,.9) 70%);
+  z-index: 50; padding: 24px; }
+.rot-icon { font-size: 54px; transform: rotate(-90deg); }
+.rot-title { margin-top: 10px; font-size: 22px; font-weight: 900; }
+.rot-sub { margin-top: 6px; font-size: 13px; color: #9db8a9; }
+@media (orientation: portrait) { #rotate { display: grid; } }
+
+/* لوحة المعلومات */
+#sheet { position: absolute; inset: 0; display: none; place-items: center; background: rgba(2,12,8,0.72); z-index: 40; }
+#sheet.on { display: grid; }
+.sheet-card { width: min(78%, 420px); padding: 18px; border-radius: 16px; text-align: center;
+  border: 1px solid rgba(217,180,91,0.65); background: linear-gradient(160deg, #0d4a31, #04160e);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.sheet-card h2 { font-size: 18px; color: #f6e2a6; margin-bottom: 8px; }
+.sheet-card p { font-size: 13px; line-height: 1.8; color: #9db8a9; margin-bottom: 14px; }
+.sheet-card button { min-height: 44px; padding: 10px 26px; border-radius: 12px; font-family: inherit;
+  font-size: 14px; font-weight: 900; color: #10331f; border: 1.5px solid #f0d79b;
+  background: linear-gradient(180deg, #f4dc9d, #d3ab52 60%, #b28a35); }
+
+/* التوست */
+#toast { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
+  padding: 9px 18px; border-radius: 999px; background: rgba(6,32,21,0.94);
+  border: 1px solid rgba(217,180,91,0.85); color: #f6e2a6; font-weight: 800;
+  font-size: clamp(11px, 1.8vmin, 16px); opacity: 0; transition: opacity .18s; z-index: 60;
+  pointer-events: none; white-space: nowrap; }
+#toast.on { opacity: 1; }
+
+/* النصوص اللي فوق صور المسيرة والبطولات */
+.ovl { position: absolute; inset: 0; pointer-events: none; }
+.tx { position: absolute; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  color: #e9f3ec; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+.tx.r { justify-content: flex-start; text-align: right; }
+.tx.l { justify-content: flex-end; text-align: left; }
+.tx.c { justify-content: center; text-align: center; }
+.tx.xl { font-size: calc(var(--u) * 6.2); font-weight: 900; color: #ffe08a; }
+.tx.lg { font-size: calc(var(--u) * 4.1); font-weight: 900; color: #f6e2a6; }
+.tx.md { font-size: calc(var(--u) * 3.4); font-weight: 900; }
+.tx.sm { font-size: calc(var(--u) * 3.0); font-weight: 800; }
+.tx.xs { font-size: calc(var(--u) * 2.6); font-weight: 700; color: #cfe3d6; }
+.tx.xxs { font-size: calc(var(--u) * 2.2); font-weight: 700; color: #cfe3d6; }
+.tx.wrap { white-space: normal; line-height: 1.25; }
+.tx.on-gold { color: #12331f; text-shadow: none; }
+.tx.gold { color: #ffd977; }
+</style>
+</head>
+<body>
+
+<div id='app'>
+  <div id='bleed'></div>
+
+  <!-- ===== الشاشات: صور تصميمك زي ما هي، وفوقها أزرار شفافة ===== -->
+  <div id='frame'>
+    <section id='splash' class='screen on'><img src='images/splash.webp' alt=''></section>
+    <section id='home' class='screen'><img src='images/home.webp' alt=''></section>
+    <section id='squad' class='screen'><img src='images/squad.webp' alt=''></section>
+    <section id='transfers' class='screen'><img src='images/transfers.webp' alt=''></section>
+    <section id='settings' class='screen'><img src='images/settings.webp' alt=''></section>
+    <section id='career' class='screen'><img src='images/career.webp' alt=''><div class='ovl' id='ovl-career'></div></section>
+    <section id='tournaments' class='screen'><img src='images/tournaments.webp' alt=''><div class='ovl' id='ovl-tournaments'></div></section>
+  </div>
+
+  <!-- ===== لو الموبايل بالطول ===== -->
+  <div id='rotate'>
+    <div>
+      <div class='rot-icon'>📱</div>
+      <div class='rot-title'>لفّ الموبايل بالعرض</div>
+      <div class='rot-sub'>اللعبة بتشتغل أفقي زي دريم ليج</div>
+    </div>
+  </div>
+
+  <!-- ===== لوحة المعلومات ===== -->
+  <div id='sheet'>
+    <div class='sheet-card'>
+      <h2 id='sheetTitle'>قريباً</h2>
+      <p id='sheetText'>الحاجة دي لسه ما اتبنتش.</p>
+      <button id='sheetClose'>تمام</button>
+    </div>
+  </div>
+
+  <div id='toast'></div>
+</div>
+
+<script>
+/* ============================================================================
+   البحيري سبورت — منطق الشاشات
+   كل زرار في تصميمك ليه مربّع هنا: l = من الشمال %، t = من فوق %،
+   w و h = العرض والارتفاع %. عايز تحرّك زرار؟ غيّر الأرقام دي وبس.
+   go: شاشة تانية.  n + d: لوحة معلومات.  tt: رسالة سريعة.
+   tg: مفتاح تشغيل/إيقاف.  sl: سلايدر.  fm: خطة.
+   ============================================================================ */
+var TARGETS = {"splash":[{"l":29.762,"t":79.365,"w":40.476,"h":17.196,"go":"home","n":"CONTINUE"}],"home":[{"l":7.068,"t":14.815,"w":42.411,"h":29.497,"go":"career","n":"المسيرة"},{"l":50.67,"t":14.815,"w":20.685,"h":29.497,"n":"السيناريو","d":"السيناريو هيتبنى في الخطوة 6"},{"l":72.47,"t":14.815,"w":21.577,"h":29.497,"go":"tournaments","n":"البطولات"},{"l":7.068,"t":46.296,"w":42.411,"h":29.101,"n":"مباراة سريعة","d":"الملعب والكاميرا والتحكم جايين في الخطوة 6"},{"l":50.67,"t":46.296,"w":20.685,"h":29.101,"go":"squad","n":"تشكيلة الفريق"},{"l":72.47,"t":46.296,"w":21.577,"h":29.101,"go":"transfers","n":"الانتقالات"},{"l":7.068,"t":77.381,"w":42.411,"h":18.122,"n":"التحديات","d":"التحديات جاية بعد كده"},{"l":50.67,"t":77.381,"w":20.685,"h":18.122,"n":"فريقي","d":"صفحة فريقي جاية بعد كده"},{"l":72.47,"t":77.381,"w":21.577,"h":18.122,"n":"النادي","d":"النادي جاي بعد كده"},{"l":89.583,"t":1.323,"w":4.613,"h":6.878,"go":"settings","n":"الإعدادات"}],"squad":[{"l":0.446,"t":0.794,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.327,"t":1.587,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.899,"t":1.587,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.357,"t":22.222,"w":3.274,"h":5.82,"fmn":1,"n":"الخطة السابقة"},{"l":92.857,"t":22.222,"w":3.274,"h":5.82,"fmp":1,"n":"الخطة التالية"},{"l":81.845,"t":31.746,"w":7.292,"h":12.169,"fm":"4-3-3","n":"4-3-3"},{"l":89.732,"t":31.746,"w":7.292,"h":12.169,"fm":"4-4-2","n":"4-4-2"},{"l":81.845,"t":46.296,"w":7.292,"h":12.169,"fm":"4-2-3-1","n":"4-2-3-1"},{"l":89.732,"t":46.296,"w":7.292,"h":12.169,"fm":"3-5-2","n":"3-5-2"},{"l":81.845,"t":60.582,"w":7.292,"h":11.905,"fm":"5-3-2","n":"5-3-2"},{"l":89.732,"t":60.582,"w":7.292,"h":11.905,"fm":"3-4-3","n":"3-4-3"},{"l":79.018,"t":73.81,"w":9.375,"h":8.466,"tt":"اختيار تلقائي: أحسن 11 لاعب في مركزهم","n":"AUTO PICK"},{"l":88.69,"t":73.81,"w":8.929,"h":8.466,"tt":"التكتيكات هتتفتح مع المباريات (الخطوة 6)","n":"TACTICS"},{"l":31.101,"t":18.915,"w":7.143,"h":21.164,"n":"VINI JR.","d":"90 LW • برازيلي"},{"l":44.643,"t":15.873,"w":7.738,"h":21.429,"n":"MBAPPÉ","d":"92 ST • فرنسي"},{"l":60.417,"t":18.915,"w":7.143,"h":21.164,"n":"RODRYGO","d":"87 RW • برازيلي"},{"l":34.375,"t":38.624,"w":7.44,"h":19.841,"n":"BELLINGHAM","d":"90 CM • إنجليزي"},{"l":45.536,"t":40.476,"w":7.44,"h":19.577,"n":"TCHOUAMÉNI","d":"85 CDM • فرنسي"},{"l":56.994,"t":38.624,"w":7.44,"h":19.841,"n":"VALVERDE","d":"88 CM • أوروجواي"},{"l":23.512,"t":55.291,"w":7.44,"h":19.18,"n":"MENDY","d":"83 LB • فرنسي"},{"l":35.417,"t":55.291,"w":7.44,"h":19.18,"n":"RÜDIGER","d":"87 CB • ألماني"},{"l":56.994,"t":55.291,"w":7.143,"h":19.18,"n":"MILITÃO","d":"86 CB • برازيلي"},{"l":65.923,"t":55.291,"w":7.44,"h":19.18,"n":"CARVAJAL","d":"85 RB • إسباني"},{"l":45.387,"t":66.402,"w":7.44,"h":19.312,"n":"COURTOIS","d":"90 GK • بلجيكي"},{"l":26.935,"t":85.714,"w":5.506,"h":13.228,"n":"MODRIĆ","d":"87 CM • كرواتي"},{"l":34.821,"t":85.714,"w":5.506,"h":13.228,"n":"CAMAVINGA","d":"85 CM • فرنسي"},{"l":42.708,"t":85.714,"w":5.506,"h":13.228,"n":"GÜLER","d":"81 CAM • تركي"},{"l":50.595,"t":85.714,"w":5.506,"h":13.228,"n":"ENDRICK","d":"80 ST • برازيلي"},{"l":58.482,"t":85.714,"w":5.506,"h":13.228,"n":"ALABA","d":"84 CB • نمساوي"},{"l":66.22,"t":85.714,"w":5.506,"h":13.228,"n":"LUNIN","d":"82 GK • أوكراني"}],"transfers":[{"l":0.595,"t":1.058,"w":12.649,"h":8.466,"go":"home","n":"رجوع"},{"l":90.179,"t":2.381,"w":3.274,"h":5.82,"go":"settings","n":"الإعدادات"},{"l":93.601,"t":2.381,"w":3.571,"h":5.82,"go":"home","n":"رجوع"},{"l":80.06,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء عملات: 1,200 عملة","n":"زود عملات"},{"l":92.708,"t":2.646,"w":3.125,"h":5.556,"tt":"شراء جواهر: 50 جوهرة","n":"زود جواهر"},{"l":34.673,"t":27.116,"w":12.649,"h":25.926,"n":"HAALAND","d":"91 ST • 2,850"},{"l":34.673,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى هالاند بـ 2,850","n":"شراء HAALAND"},{"l":49.107,"t":27.116,"w":12.649,"h":25.926,"n":"DE BRUYNE","d":"90 CM • 2,400"},{"l":49.107,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى دي بروين بـ 2,400","n":"شراء DE BRUYNE"},{"l":63.616,"t":27.116,"w":12.649,"h":25.926,"n":"SALAH","d":"89 RW • 2,100"},{"l":63.616,"t":53.042,"w":12.649,"h":4.497,"tt":"اتشترى صلاح بـ 2,100","n":"شراء SALAH"},{"l":34.673,"t":62.169,"w":12.649,"h":26.455,"n":"VAN DIJK","d":"89 CB • 2,050"},{"l":34.673,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى فان دايك بـ 2,050","n":"شراء VAN DIJK"},{"l":49.107,"t":62.169,"w":12.649,"h":26.455,"n":"MUSIALA","d":"86 CAM • 1,500"},{"l":49.107,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى موسيالا بـ 1,500","n":"شراء MUSIALA"},{"l":63.616,"t":62.169,"w":12.649,"h":26.455,"n":"SAKA","d":"86 RW • 1,450"},{"l":63.616,"t":88.624,"w":12.649,"h":4.497,"tt":"اتشترى ساكا بـ 1,450","n":"شراء SAKA"},{"l":76.637,"t":46.032,"w":20.238,"h":7.672,"tt":"كشاف عادي: لاعب حتى 84","n":"COMMON SCOUT"},{"l":76.637,"t":55.026,"w":20.238,"h":7.672,"tt":"كشاف نادر: لاعب حتى 88","n":"RARE SCOUT"},{"l":76.637,"t":63.889,"w":20.238,"h":7.672,"tt":"كشاف أسطوري: لاعب 89+","n":"LEGENDARY SCOUT"},{"l":75.893,"t":77.116,"w":21.726,"h":9.788,"tt":"بيع اللاعبين هيتبني في الخطوة 5","n":"SELL PLAYERS"},{"l":75.893,"t":87.037,"w":21.726,"h":9.788,"tt":"البحث عن لاعبين هيتبني في الخطوة 5","n":"SEARCH PLAYERS"}],"settings":[{"l":90.923,"t":13.757,"w":3.571,"h":5.291,"go":"home","n":"إغلاق"},{"l":41.071,"t":32.275,"w":16.815,"h":4.497,"sl":"master"},{"l":41.071,"t":39.683,"w":16.815,"h":3.968,"sl":"comm"},{"l":41.071,"t":46.296,"w":16.815,"h":3.968,"sl":"sfx"},{"l":41.071,"t":52.91,"w":16.815,"h":3.968,"sl":"crowd"},{"l":49.554,"t":60.185,"w":5.357,"h":4.497,"tg":"lowAudio","v":"1","n":"LOW AUDIO MODE"},{"l":54.911,"t":60.185,"w":2.976,"h":4.497,"tg":"lowAudio","v":"0","n":"LOW AUDIO MODE"},{"l":27.381,"t":76.984,"w":10.268,"h":5.556,"tg":"lang","v":"ar","n":"عربي"},{"l":37.649,"t":76.984,"w":10.119,"h":5.556,"tg":"lang","v":"en","n":"إنجليزي"},{"l":47.768,"t":76.984,"w":9.821,"h":5.556,"tg":"lang","v":"es","n":"إسباني"},{"l":62.202,"t":32.54,"w":15.327,"h":5.556,"tg":"view","v":"broadcast","n":"BROADCAST"},{"l":77.53,"t":32.54,"w":14.881,"h":5.556,"tg":"view","v":"tele","n":"TELE"},{"l":62.202,"t":41.402,"w":15.327,"h":5.291,"tg":"cam","v":"dynamic","n":"DYNAMIC"},{"l":77.53,"t":41.402,"w":14.881,"h":5.291,"tg":"cam","v":"zoom","n":"STADIUM ZOOM"},{"l":84.226,"t":70.37,"w":4.018,"h":4.762,"tg":"joy","v":"1","n":"VIRTUAL JOYSTICK"},{"l":88.244,"t":70.37,"w":3.423,"h":4.762,"tg":"joy","v":"0","n":"VIRTUAL JOYSTICK"},{"l":84.226,"t":77.91,"w":4.018,"h":4.762,"tg":"auto","v":"1","n":"AUTO SWITCH"},{"l":88.244,"t":77.91,"w":3.423,"h":4.762,"tg":"auto","v":"0","n":"AUTO SWITCH"},{"l":63.393,"t":90.212,"w":11.607,"h":6.878,"tt":"الإعدادات اتحفظت","n":"SAVE"},{"l":75.744,"t":90.212,"w":11.161,"h":6.878,"tt":"الإعدادات رجعت للي كانت عليه","n":"RESET"},{"l":87.649,"t":90.212,"w":10.863,"h":6.878,"go":"home","n":"CLOSE"}],"career":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":6.648,"t":19.9,"w":17.145,"h":31.095,"act":"careerInfo","n":"بطاقة الموسم"},{"l":4.059,"t":70.896,"w":21.414,"h":7.96,"act":"careerAdvance","n":"تقدم الموسم"},{"l":3.849,"t":84.577,"w":29.391,"h":11.443,"act":"careerNext","n":"المباراة الجاية"},{"l":36.039,"t":84.577,"w":28.341,"h":11.443,"act":"careerStats","n":"إحصائيات الموسم"},{"l":67.53,"t":84.577,"w":28.341,"h":11.443,"go":"home","n":"رجوع للرئيسية"},{"l":28.551,"t":19.776,"w":42.687,"h":8.831,"act":"careerRow","ri":0,"n":"صف 1 في الجدول"},{"l":28.551,"t":29.851,"w":42.687,"h":8.831,"act":"careerRow","ri":1,"n":"صف 2 في الجدول"},{"l":28.551,"t":39.801,"w":42.687,"h":8.831,"act":"careerRow","ri":2,"n":"صف 3 في الجدول"},{"l":28.551,"t":49.876,"w":42.687,"h":8.831,"act":"careerRow","ri":3,"n":"صف 4 في الجدول"},{"l":28.551,"t":59.826,"w":42.687,"h":8.831,"act":"careerRow","ri":4,"n":"صف 5 في الجدول"},{"l":28.551,"t":69.652,"w":42.687,"h":8.831,"act":"careerRow","ri":5,"n":"صف 6 في الجدول"}],"tournaments":[{"l":92.512,"t":0.746,"w":6.718,"h":9.204,"go":"home","n":"رجوع"},{"l":51.784,"t":12.438,"w":43.387,"h":23.134,"act":"tourPick","ti":0,"n":"الدوري المصري"},{"l":51.784,"t":37.313,"w":43.387,"h":23.632,"act":"tourPick","ti":1,"n":"كأس مصر"},{"l":51.784,"t":62.189,"w":43.387,"h":23.632,"act":"tourPick","ti":2,"n":"دوري أبطال أفريقيا"},{"l":9.797,"t":85.821,"w":39.188,"h":11.94,"act":"tourAdvance","n":"العب الجولة"},{"l":51.435,"t":85.821,"w":39.188,"h":11.94,"act":"tourReset","n":"بطولة جديدة"}]};
+var SAFE = {"splash":{"l":20,"t":0,"r":80,"b":95},"home":{"l":7,"t":1.4,"r":94.2,"b":95.6},"squad":{"l":0.4,"t":1.5,"r":98,"b":99},"transfers":{"l":0.4,"t":2.2,"r":97.5,"b":97},"settings":{"l":2.4,"t":2.4,"r":98.2,"b":96.6},"career":{"l":1,"t":1,"r":99,"b":97},"tournaments":{"l":3,"t":1,"r":99,"b":97}};
+var STATE = {"tg":{"lowAudio":"1","joy":"1","auto":"1","lang":"ar","view":"broadcast","cam":"dynamic"},"fm":"4-3-3","sl":{"master":0.795,"comm":0.59,"sfx":0.66,"crowd":0.795}};
+var FILL = false;
+var TEXTS = {"career":[{"l":30.091,"t":0.995,"w":34.99,"h":7.711,"c":"lg","x":"المسيرة","al":"c"},{"l":74.318,"t":13.93,"w":21.414,"h":4.975,"c":"md","x":"بطاقة المدرب","al":"r"},{"l":74.318,"t":50.0,"w":21.414,"h":5.473,"c":"sm","x":"المركز: 3","al":"r","id":"cPos"},{"l":74.318,"t":56.592,"w":21.414,"h":5.224,"c":"sm","x":"النقاط: 42","al":"r","id":"cPts"},{"l":74.318,"t":62.687,"w":21.414,"h":5.1,"c":"sm","x":"ف 12 • ت 4 • خ 5","al":"r","id":"cWdl"},{"l":74.318,"t":68.657,"w":21.414,"h":4.975,"c":"sm","x":"آخر نتيجة: —","al":"r","id":"cLast"},{"l":6.648,"t":28.856,"w":17.145,"h":4.726,"c":"xs","x":"الجولة","al":"c"},{"l":6.648,"t":33.333,"w":17.145,"h":10.448,"c":"xl","x":"12","al":"c","id":"cMd"},{"l":4.059,"t":53.234,"w":21.414,"h":5.721,"c":"sm","x":"الموسم 2026/27","al":"c"},{"l":4.059,"t":72.139,"w":21.414,"h":5.846,"c":"md","x":"تقدم الموسم","al":"c"},{"l":28.551,"t":14.552,"w":42.687,"h":4.229,"c":"xs","x":"ترتيب الدوري","al":"r"},{"l":4.199,"t":85.075,"w":28.691,"h":10.448,"c":"md","x":"المباراة الجاية","al":"c"},{"l":36.039,"t":85.075,"w":28.341,"h":10.448,"c":"md","x":"إحصائيات الموسم","al":"c"},{"l":67.53,"t":85.075,"w":28.341,"h":10.448,"c":"md","x":"رجوع للرئيسية","al":"c"},{"l":29.041,"t":19.776,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r0"},{"l":29.041,"t":29.851,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r1"},{"l":29.041,"t":39.801,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r2"},{"l":29.041,"t":49.876,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r3"},{"l":29.041,"t":59.826,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r4"},{"l":29.041,"t":69.652,"w":35.689,"h":8.831,"c":"md","x":"","al":"r","id":"r5"}],"tournaments":[{"l":30.091,"t":0.995,"w":34.99,"h":7.711,"c":"lg","x":"البطولات","al":"c"},{"l":52.624,"t":17.164,"w":23.093,"h":6.716,"c":"lg","x":"الدوري المصري","al":"r"},{"l":52.624,"t":24.627,"w":23.093,"h":4.975,"c":"xs","x":"الجولة 12 من 30","al":"r","id":"t0s"},{"l":52.624,"t":42.662,"w":23.093,"h":6.716,"c":"lg","x":"كأس مصر","al":"r"},{"l":52.624,"t":50.124,"w":23.093,"h":4.975,"c":"xs","x":"دور الـ16","al":"r","id":"t1s"},{"l":52.624,"t":67.537,"w":23.093,"h":6.716,"c":"lg","x":"دوري أبطال أفريقيا","al":"r"},{"l":52.624,"t":75.0,"w":23.093,"h":4.975,"c":"xs","x":"دور المجموعات","al":"r","id":"t2s"},{"l":36.249,"t":18.159,"w":12.736,"h":4.229,"c":"xs","x":"دور الـ16","al":"c"},{"l":22.043,"t":25.249,"w":9.797,"h":3.98,"c":"xs","x":"نصف النهائي","al":"c"},{"l":6.648,"t":38.557,"w":11.896,"h":3.98,"c":"xs","x":"النهائي","al":"c"},{"l":36.669,"t":23.632,"w":12.036,"h":7.214,"c":"xxs","x":"—","al":"c","id":"q0","wr":1},{"l":36.669,"t":37.562,"w":12.036,"h":7.214,"c":"xxs","x":"—","al":"c","id":"q1","wr":1},{"l":36.669,"t":51.244,"w":12.036,"h":7.214,"c":"xxs","x":"—","al":"c","id":"q2","wr":1},{"l":36.669,"t":64.925,"w":12.036,"h":7.214,"c":"xxs","x":"—","al":"c","id":"q3","wr":1},{"l":22.393,"t":30.1,"w":9.097,"h":7.214,"c":"xxs","x":"—","al":"c","id":"s0","wr":1},{"l":22.393,"t":58.085,"w":9.097,"h":7.214,"c":"xxs","x":"—","al":"c","id":"s1","wr":1},{"l":6.998,"t":43.532,"w":11.197,"h":7.463,"c":"xs","x":"النهائي","al":"c","id":"f0"},{"l":10.147,"t":87.065,"w":38.488,"h":8.706,"c":"md","x":"العب الجولة","al":"c"},{"l":51.645,"t":87.065,"w":38.488,"h":8.706,"c":"md","x":"بطولة جديدة","al":"c"}]};
+var FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '3-4-3'];
+
+(function () {
+  var W = 1344, H = 756;
+  var frame = document.getElementById('frame');
+  var bleed = document.getElementById('bleed');
+  var sheet = document.getElementById('sheet');
+  var toastEl = document.getElementById('toast');
+  var current = 'splash', toastTimer = null;
+
+  /* لو اللعبة متضمّنة جوّه صفحة تانية (iframe) بنحطها في المساحة المتاحة
+     مع هامش أمان تحت عشان مفيش زرار يقع تحت الشاشة */
+  function fitEmbedded(vw, vh) {
+    /* الصفحة المستضيفة بتحط شريطها فوق اللعبة (٨٦ بكسل) وبتدي الإطار
+       ارتفاع الشاشة كلها، فبنسيب مكان الشريط + هامش أمان تحت */
+    var reserved = Math.max(96, vh * 0.02);
+    var availH = Math.max(140, vh - reserved);
+    var s2 = Math.min(vw / W, availH / H);
+    var fw = W * s2, fh = H * s2;
+    frame.style.width = fw + 'px';
+    frame.style.height = fh + 'px';
+    frame.style.setProperty('--fw', fw + 'px');
+    frame.style.setProperty('--u', (fh / 100) + 'px');
+    frame.style.left = ((vw - fw) / 2) + 'px';
+    frame.style.top = Math.max(0, (availH - fh) / 2) + 'px';
+  }
+
+  /* الصورة بتكبر لأقصى درجة ممكنة من غير ما تقطع أي زرار */
+  function fit() {
+    var appEl = document.getElementById('app');
+    var box = appEl ? appEl.getBoundingClientRect() : null;
+    var vw = (box && box.width) || window.innerWidth;
+    var vh = (box && box.height) || window.innerHeight;
+    var embedded = false;
+    try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
+    if (embedded) { fitEmbedded(vw, vh); return; }
+    var pad = 2.2;
+    var base = SAFE[current] || { l: 0, t: 0, r: 100, b: 100 };
+    var safe = { l: Math.max(0, base.l - pad), t: Math.max(0, base.t - pad),
+                 r: Math.min(100, base.r + pad), b: Math.min(100, base.b + pad) };
+    var sw = (safe.r - safe.l) / 100 * W, sh = (safe.b - safe.t) / 100 * H;
+    var sFill = Math.max(vw / W, vh / H);
+    var sSafe = Math.min(vw / sw, vh / sh);
+    var s = FILL ? sFill : Math.min(sFill, sSafe);
+    var fw = W * s, fh = H * s;
+    frame.style.width = fw + 'px';
+    frame.style.height = fh + 'px';
+    frame.style.setProperty('--fw', fw + 'px');
+    frame.style.setProperty('--u', (fh / 100) + 'px');
+    var cx = (safe.l + safe.r) / 200 * fw, cy = (safe.t + safe.b) / 200 * fh;
+    frame.style.left = (fw >= vw ? Math.min(0, Math.max(vw - fw, vw / 2 - cx)) : (vw - fw) / 2) + 'px';
+    frame.style.top = (fh >= vh ? Math.min(0, Math.max(vh - fh, vh / 2 - cy)) : (vh - fh) / 2) + 'px';
+  }
+
+  function paintBleed() {
+    var img = document.querySelector('.screen.on img');
+    if (img) bleed.style.backgroundImage = 'url(' + img.src + ')';
+  }
+
+  function show(name) {
+    current = name;
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.toggle('on', screens[i].id === name);
+    }
+    fit();
+    paintBleed();
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1600);
+  }
+
+  function openSheet(title, text) {
+    document.getElementById('sheetTitle').textContent = title;
+    document.getElementById('sheetText').textContent = text;
+    sheet.classList.add('on');
+  }
+  function closeSheet() { sheet.classList.remove('on'); }
+
+  function paintTg() {
+    var els = document.querySelectorAll('.hit.tg');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('on', String(STATE.tg[els[i].dataset.tg]) === String(els[i].dataset.v));
+    }
+  }
+  function paintFm() {
+    var els = document.querySelectorAll('.hit[data-fm]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('on', els[i].dataset.fm === STATE.fm);
+    }
+  }
+  function cycleFm(step) {
+    var i = FORMATIONS.indexOf(STATE.fm);
+    STATE.fm = FORMATIONS[(i + step + FORMATIONS.length) % FORMATIONS.length];
+    paintFm();
+    toast('الخطة: ' + STATE.fm);
+  }
+
+  function addSlider(host, t) {
+    var b = document.createElement('div');
+    b.className = 'hit sl';
+    var fill = document.createElement('i'); fill.className = 'fill';
+    var knob = document.createElement('i'); knob.className = 'knob';
+    b.appendChild(fill); b.appendChild(knob);
+    function set(v) {
+      v = Math.max(0, Math.min(1, v));
+      STATE.sl[t.sl] = v;
+      fill.style.width = (v * 100) + '%';
+      knob.style.left = (v * 100) + '%';
+    }
+    set(STATE.sl[t.sl] === undefined ? 0.7 : STATE.sl[t.sl]);
+    function move(e) {
+      var r = b.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      set(x / r.width);
+    }
+    b.addEventListener('pointerdown', function (e) {
+      try { b.setPointerCapture(e.pointerId); } catch (err) {}
+      b.dataset.drag = '1'; move(e);
+    });
+    b.addEventListener('pointermove', function (e) { if (b.dataset.drag) move(e); });
+    b.addEventListener('pointerup', function () { b.dataset.drag = ''; });
+    b.addEventListener('pointercancel', function () { b.dataset.drag = ''; });
+    return b;
+  }
+
+  /* ---------- نصوص فوق صور المسيرة والبطولات ---------- */
+  function buildOverlays() {
+    Object.keys(TEXTS).forEach(function (sid) {
+      var host = document.getElementById('ovl-' + sid);
+      if (!host) return;
+      TEXTS[sid].forEach(function (t) {
+        var d = document.createElement('div');
+        d.className = 'tx ' + (t.c || 'sm') + ' ' + (t.al || 'r') + (t.wr ? ' wrap' : '');
+        d.style.left = t.l + '%';
+        d.style.top = t.t + '%';
+        d.style.width = t.w + '%';
+        d.style.height = t.h + '%';
+        d.textContent = t.x;
+        if (t.id) d.setAttribute('data-tid', t.id);
+        host.appendChild(d);
+      });
+    });
+  }
+  function setTxt(id, s) {
+    var els = document.querySelectorAll('[data-tid="' + id + '"]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = s;
+  }
+  function setGold(id, on) {
+    var els = document.querySelectorAll('[data-tid="' + id + '"]');
+    for (var i = 0; i < els.length; i++) els[i].classList.toggle('gold', !!on);
+  }
+
+  /* ---------- المسيرة: موسم بيتحرك ---------- */
+  var TEAMS = [
+    { n: 'الاتحاد', p: 44 }, { n: 'الأهلي', p: 43 }, { n: 'البحيري سبورت', p: 42, us: 1 },
+    { n: 'الزمالك', p: 40 }, { n: 'بيراميدز', p: 37 }, { n: 'المصري', p: 34 }
+  ];
+  var CAR = { md: 12, pts: 42, w: 12, d: 4, l: 5, last: '—' };
+  var NEXT = ['الزمالك', 'الأهلي', 'بيراميدز', 'المصري', 'الاتحاد', 'سموحة'];
+
+  function paintCareer() {
+    TEAMS.sort(function (a, b) { return b.p - a.p; });
+    var pos = 1;
+    for (var i = 0; i < TEAMS.length; i++) {
+      if (TEAMS[i].us) pos = i + 1;
+      setTxt('r' + i, (i + 1) + '. ' + TEAMS[i].n + '  ' + TEAMS[i].p);
+      setGold('r' + i, TEAMS[i].us);
+    }
+    setTxt('cMd', String(CAR.md));
+    setTxt('cPos', 'المركز: ' + pos);
+    setTxt('cPts', 'النقاط: ' + CAR.pts);
+    setTxt('cWdl', 'ف ' + CAR.w + ' • ت ' + CAR.d + ' • خ ' + CAR.l);
+    setTxt('cLast', 'آخر نتيجة: ' + CAR.last);
+  }
+
+  function careerAdvance() {
+    var r = Math.random(), add = 0, word = '';
+    if (r < 0.55) { add = 3; CAR.w++; word = 'فوز'; }
+    else if (r < 0.8) { add = 1; CAR.d++; word = 'تعادل'; }
+    else { CAR.l++; word = 'خسارة'; }
+    var opp = NEXT[CAR.md % NEXT.length];
+    var gf = 1 + Math.floor(Math.random() * 3), ga = Math.floor(Math.random() * 3);
+    if (word === 'فوز' && ga >= gf) ga = Math.max(0, gf - 1);
+    if (word === 'خسارة' && gf >= ga) gf = Math.max(0, ga - 1);
+    if (word === 'تعادل') ga = gf;
+    CAR.pts += add;
+    CAR.md++;
+    CAR.last = word + ' ' + gf + '-' + ga + ' مع ' + opp;
+    for (var i = 0; i < TEAMS.length; i++) {
+      if (!TEAMS[i].us) TEAMS[i].p += [0, 1, 1, 3][Math.floor(Math.random() * 4)];
+      else TEAMS[i].p = CAR.pts;
+    }
+    paintCareer();
+    toast('الجولة ' + (CAR.md - 1) + ': ' + CAR.last + (add ? ' (+' + add + ')' : ''));
+  }
+
+  /* ---------- البطولات: شجرة خروج مغلوب ---------- */
+  var CUPS = [
+    { n: 'الدوري المصري', st: 'الجولة 12 من 30' },
+    { n: 'كأس مصر', st: 'دور الـ16' },
+    { n: 'دوري أبطال أفريقيا', st: 'دور المجموعات' }
+  ];
+  var CUP8 = ['البحيري سبورت', 'الأهلي', 'الزمالك', 'الاتحاد', 'بيراميدز', 'المصري', 'سموحة', 'إنبي'];
+  var TOUR = { ti: 0, round: 0, done: false };
+  var BR = { q: [], s: [null, null], f: null };
+
+  function paintCards() {
+    var els = document.querySelectorAll('.hit[data-ti]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('on', String(els[i].dataset.ti) === String(TOUR.ti));
+    }
+  }
+
+  function paintTour() {
+    for (var i = 0; i < 4; i++) {
+      var m = BR.q[i];
+      setTxt('q' + i, m ? (m[0] + ' × ' + m[1]) : '—');
+    }
+    setTxt('s0', BR.s[0] || '—');
+    setTxt('s1', BR.s[1] || '—');
+    setTxt('f0', BR.f || 'النهائي');
+    for (var k = 0; k < 3; k++) setTxt('t' + k + 's', CUPS[k].st);
+  }
+
+  function tourReset(silent) {
+    BR.q = [];
+    for (var i = 0; i < 4; i++) BR.q.push([CUP8[i * 2], CUP8[i * 2 + 1]]);
+    BR.s = [null, null];
+    BR.f = null;
+    TOUR.round = 0;
+    TOUR.done = false;
+    paintTour();
+    paintCards();
+    if (!silent) toast('بطولة جديدة: ' + CUPS[TOUR.ti].n);
+  }
+
+  function tourAdvance() {
+    if (TOUR.done) { toast('البطولة خلصت — ابدأ بطولة جديدة'); return; }
+    if (TOUR.round === 0) {
+      var w = [];
+      for (var i = 0; i < 4; i++) {
+        var m = BR.q[i];
+        w.push(Math.random() < 0.5 ? m[0] : m[1]);
+      }
+      BR.s = [w[0] + ' × ' + w[1], w[2] + ' × ' + w[3]];
+      TOUR.round = 1;
+      toast('دور الـ16 خلص');
+    } else if (TOUR.round === 1) {
+      var a = BR.s[0].split(' × '), b = BR.s[1].split(' × ');
+      var w1 = Math.random() < 0.5 ? a[0] : a[1];
+      var w2 = Math.random() < 0.5 ? b[0] : b[1];
+      BR.s = [w1 + ' × ' + w2, ''];
+      BR.f = w1 + ' × ' + w2;
+      TOUR.round = 2;
+      toast('النهائي: ' + w1 + ' ضد ' + w2);
+    } else {
+      var p = BR.f.split(' × ');
+      BR.f = Math.random() < 0.5 ? p[0] : p[1];
+      BR.s = ['', ''];
+      TOUR.done = true;
+      TOUR.round = 3;
+      toast('بطل ' + CUPS[TOUR.ti].n + ': ' + BR.f);
+    }
+    paintTour();
+  }
+
+  function doAct(t) {
+    if (t.act === 'careerAdvance') { careerAdvance(); return; }
+    if (t.act === 'careerInfo') { openSheet('بطاقة الموسم', 'الموسم 2026/27 — الجولة ' + CAR.md + ' — ' + CAR.last); return; }
+    if (t.act === 'careerNext') { openSheet('المباراة الجاية', NEXT[CAR.md % NEXT.length] + ' ضد البحيري سبورت — الجولة ' + (CAR.md + 1)); return; }
+    if (t.act === 'careerStats') { openSheet('إحصائيات الموسم', 'لعب ' + (CAR.w + CAR.d + CAR.l) + ' • فوز ' + CAR.w + ' • تعادل ' + CAR.d + ' • خسارة ' + CAR.l + ' • النقاط ' + CAR.pts); return; }
+    if (t.act === 'careerRow') {
+      var tm = TEAMS[t.ri];
+      if (tm) openSheet(tm.n, 'النقاط: ' + tm.p + (tm.us ? ' — فريقك' : ''));
+      return;
+    }
+    if (t.act === 'tourPick') { TOUR.ti = t.ti; tourReset(true); toast('اخترت: ' + CUPS[t.ti].n); return; }
+    if (t.act === 'tourAdvance') { tourAdvance(); return; }
+    if (t.act === 'tourReset') { tourReset(false); return; }
+  }
+
+  function addHit(host, t) {    var b = t.sl ? addSlider(host, t) : document.createElement('button');
+    if (!t.sl) {
+      b.className = 'hit';
+      b.setAttribute('aria-label', t.n || 'زرار');
+      if (t.tg) { b.dataset.tg = t.tg; b.dataset.v = t.v; b.classList.add('tg'); }
+      if (t.fm) b.dataset.fm = t.fm;
+      if (t.ti !== undefined) b.dataset.ti = t.ti;
+      b.addEventListener('click', function () {
+        if (t.act) { doAct(t); return; }
+        if (t.go) { show(t.go); return; }
+        if (t.tg) { STATE.tg[t.tg] = t.v; paintTg(); toast((t.n || '') + (t.v === '1' ? ': تشغيل' : ': إيقاف')); return; }
+        if (t.fm) { STATE.fm = t.fm; paintFm(); toast('الخطة: ' + t.fm); return; }
+        if (t.fmn) { cycleFm(-1); return; }
+        if (t.fmp) { cycleFm(1); return; }
+        if (t.tt) { toast(t.tt); return; }
+        openSheet(t.n || 'قريباً', t.d || 'الحاجة دي لسه ما اتبنتش.');
+      });
+    }
+    b.style.left = t.l + '%';
+    b.style.top = t.t + '%';
+    b.style.width = t.w + '%';
+    b.style.height = t.h + '%';
+    host.appendChild(b);
+  }
+
+  function build() {
+    Object.keys(TARGETS).forEach(function (screenId) {
+      var host = document.getElementById(screenId);
+      if (!host) return;
+      TARGETS[screenId].forEach(function (t) { addHit(host, t); });
+    });
+    paintTg();
+    paintFm();
+  }
+
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 150); });
+  var q = location.search;
+  if (q.indexOf('debug') >= 0) document.body.classList.add('debug');
+  var m = q.match(/[?&]s=([a-z]+)/);
+  if (m && document.getElementById(m[1])) current = m[1];
+
+  build();
+  buildOverlays();
+  paintCareer();
+  tourReset(true);
+  show(current);
+  setTimeout(fit, 300);
+  setTimeout(fit, 1200);
+  window.addEventListener('load', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.getElementById('app')); }
+})();
+</script>
+</body>
+</html>
